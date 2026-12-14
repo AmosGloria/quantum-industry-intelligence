@@ -4,11 +4,9 @@
 
 This document records manual corrections applied to the original
 Google Sheets dataset outside the automated data-cleaning pipeline.
-
 It establishes a traceable record of source-level discrepancies,
 corrective actions, implementation decisions and subsequent
 validation outcomes.
-
 The objective is to maintain data accuracy, consistency,
 integrity, transparency and reproducibility throughout the
 Quantum Industry Intelligence project.
@@ -74,7 +72,6 @@ verification status terminology.
 The discrepancy originated from a typographical error introduced
 during the initial definition of the verification status
 controlled vocabulary in Google Sheets.
-
 It was not introduced by the automated data-cleaning pipeline.
 
 #### Corrective Action
@@ -84,10 +81,8 @@ in the original Google Sheets dataset.
 
 The updated workbook was exported and used to replace the
 previous raw dataset.
-
 The existing cleaning and validation pipelines were subsequently
 executed against the corrected dataset.
-
 No typo-specific replacement logic was introduced into
 the Python cleaning script for this correction.
 
@@ -143,8 +138,8 @@ The discrepancy was detected during the execution of
 
 #### Supporting Evidence
 
-- Announcement source: [Insert verified source URL]
-- Publication source: [Insert verified source URL]
+- Announcement source: https://journals.aps.org/prresearch/abstract/10.1103/gyqr-mv1h
+- Publication source: https://quantumcomputingreport.com/qubit-pharmaceuticals-sorbonne-universite-and-q-ctrl-demonstrate-3d-protein-hydration-site-prediction-on-ibm-heron-processors/
 
 #### Root Cause
 
