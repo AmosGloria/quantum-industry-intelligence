@@ -1,0 +1,42 @@
+
+Technology ID,Dimension,Technology Label,Definition,Inclusion Criteria,Exclusion Criteria
+TD-001,Technology Domain,Quantum Computing,Computation using quantum mechanical phenomena,Explicit quantum computation or quantum computing systems,Classical computing alone
+TD-002,Technology Domain,Quantum Software,Software supporting quantum computation and associated workflows,Quantum algorithms solvers compilers or software frameworks,Physical hardware alone
+TD-003,Technology Domain,Quantum Networking,Networking involving quantum information or quantum systems,Quantum communication interconnects or distributed quantum networking,Conventional secure networking alone
+TD-004,Technology Domain,Quantum Sensing,Measurement technologies exploiting quantum phenomena,Explicit quantum sensing or quantum measurement applications,Conventional sensing technologies
+TD-005,Technology Domain,Quantum Security,Security technologies explicitly involving quantum mechanisms or broadly identified quantum security solutions,Explicit quantum security technologies or solutions,Post-quantum cryptography alone
+TD-006,Technology Domain,Post-Quantum Cryptography,Classical cryptography designed to resist quantum computing attacks,Explicit post-quantum cryptographic mechanisms,Quantum key distribution alone
+TD-007,Technology Domain,Quantum Infrastructure,Infrastructure supporting quantum research deployment and operation,Quantum research facilities control infrastructure or computing environments,Standalone applications without infrastructure involvement
+PM-001,Physical Modality,Superconducting,Quantum computing using superconducting circuits,Explicit superconducting qubits or computing architectures,Unspecified quantum hardware
+PM-002,Physical Modality,Photonic,Quantum computing using photonic quantum states,Explicit photonic quantum computing or optical quantum states,Conventional optical networking alone
+PM-003,Physical Modality,Neutral Atom,Quantum computing using electrically neutral atoms,Explicit neutral-atom computing or architectures,Trapped-ion computing
+PM-004,Physical Modality,Trapped Ion,Quantum computing using confined charged atoms,Explicit trapped-ion computing or architectures,Neutral-atom computing
+PM-005,Physical Modality,Silicon Spin,Quantum computing using spin states in silicon-based semiconductor systems,Explicit silicon-spin or silicon-based spin qubits,Unspecified semiconductor technology
+TC-001,Technology Capability,Quantum Error Correction,Detection and correction of errors affecting quantum information,Explicit quantum error correction or associated decoding,General error mitigation without error correction
+TC-002,Technology Capability,Quantum Optimisation,Use of quantum computational methods for optimisation problems,Explicit quantum or hybrid quantum optimisation,General classical optimisation
+TC-003,Technology Capability,Quantum Simulation,Simulation of physical or computational systems using quantum-related computational methods,Explicit quantum simulation or simulation of quantum systems,Unrelated conventional simulation
+TC-004,Technology Capability,Quantum Algorithms,Computational algorithms designed for quantum computing,Explicit quantum algorithms or named quantum algorithmic methods,General software without algorithmic evidence
+TC-005,Technology Capability,Quantum Control,Methods for controlling quantum states and operations,Explicit quantum control techniques,General infrastructure management
+TC-006,Technology Capability,Quantum Hardware Benchmarking,Evaluation of quantum hardware performance,Explicit quantum hardware benchmarking or performance evaluation,Unsupported performance claims
+TC-007,Technology Capability,Fault-Tolerant Computing,Quantum computation designed to remain reliable despite physical errors,Explicit fault-tolerant architectures or objectives,Error correction without an explicit fault-tolerance connection
+TC-008,Technology Capability,Quantum-Classical Integration,Integration of quantum computing with classical computing resources,Explicit quantum-classical or quantum-HPC integration,Standalone quantum or classical computing
+TC-009,Technology Capability,AI-Assisted Quantum Computing,Application of artificial intelligence to quantum computing workflows,Explicit AI-assisted quantum computation or control,Unrelated artificial intelligence applications
+TC-010,Technology Capability,Cryptographic Key Management,Management and distribution of cryptographic keys,Explicit cryptographic key management,General cybersecurity without key management
+TC-011,Technology Capability,Quantum Interoperability,Compatibility and interaction between quantum systems or components,Explicit quantum interoperability or compatibility validation,Generic commercial partnerships
+TC-012,Technology Capability,Hardware and Systems Integration,Integration of quantum hardware with supporting system components,Explicit hardware integration or modular system integration,Standalone component development
+TC-013,Technology Capability,Quantum Hardware Scaling,Expansion of quantum hardware capacity or system size,Explicit qubit scaling or hardware expansion objectives,Unspecified future development
+TC-014,Technology Capability,Quantum Contextuality,Investigation or exploitation of contextuality in quantum systems,Explicit quantum contextuality research or experiments,General quantum measurement without contextuality
+AA-001,Application Area,Drug Discovery,Application of computational technologies to pharmaceutical discovery,Explicit drug discovery or pharmaceutical molecular research,General molecular research without pharmaceutical context
+AA-002,Application Area,Combinatorial Optimisation,Optimisation involving discrete combinations or configurations,Explicit combinatorial or constrained discrete optimisation,Unspecified optimisation
+AA-003,Application Area,Materials and Molecular Simulation,Computational investigation of materials and molecular systems,Explicit molecular materials or electronic structure simulation,General simulation without application context
+AA-004,Application Area,Cybersecurity,Protection of digital information systems and communications,Explicit cybersecurity or cryptographic protection applications,General quantum computing without security applications
+AA-005,Application Area,Scientific Research,Application of quantum-related technologies to identifiable scientific investigations,Explicit scientific investigation or research use cases,Generic commercial development or unspecified R&D
+AA-006,Application Area,Public Sector Solutions,Technology solutions directed towards government or public institutions,Explicit public sector applications or distribution channels,Government funding alone
+CP-001,Computing Paradigm,Gate-Based Quantum Computing,Quantum computation using sequences of quantum gates,Explicit gate-based or circuit-based quantum computation,Quantum annealing or unspecified quantum computing
+CP-002,Computing Paradigm,Quantum Annealing,Quantum computation using annealing processes for problem solving,Explicit quantum annealing,Gate-based computation alone
+CP-003,Computing Paradigm,Analog Quantum Computing,Quantum computation using controlled continuous physical evolution,Explicit analog quantum computation or simulation,Digital gate-based computation alone
+CP-004,Computing Paradigm,Continuous-Variable Quantum Computing,Quantum computation using continuous-valued quantum degrees of freedom,Explicit continuous-variable quantum computing,Unspecified photonic quantum computing
+CP-005,Computing Paradigm,Hybrid Quantum-Classical Computing,Computational workflows combining quantum and classical processing,Explicit hybrid quantum-classical computational workflows,Infrastructure integration without a computational workflow
+CP-006,Computing Paradigm,Quantum-HPC Computing,Computational architectures integrating quantum and high-performance computing,Explicit quantum-HPC computing or integration,Generic classical computing integration
+CP-007,Computing Paradigm,Quantum-AI Hybrid Computing,Computational architectures combining quantum computing and artificial intelligence,Explicit quantum-AI hybrid computing or supercomputing,AI-assisted control alone
+CP-008,Computing Paradigm,Classical Quantum Simulation,Simulation of quantum systems using classical computational resources,Explicit classical simulation of quantum systems,Simulation performed exclusively on quantum hardware

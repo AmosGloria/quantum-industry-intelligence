@@ -1,0 +1,113 @@
+
+Record ID,Technology ID,Evidence,Assignment Basis
+QNT-001,TD-001,Superconducting quantum computing,Explicit
+QNT-001,PM-001,Superconducting quantum computing,Explicit
+QNT-001,TC-001,hardware-level quantum error correction,Explicit
+QNT-002,TD-001,quantum annealing,Contextual
+QNT-002,TD-002,optimization software,Explicit
+QNT-002,TC-002,Hybrid quantum-classical optimization,Explicit
+QNT-002,CP-002,quantum annealing,Explicit
+QNT-002,CP-005,Hybrid quantum-classical optimization,Explicit
+QNT-003,TD-002,quantum software,Explicit
+QNT-003,TD-001,Quantum algorithms,Contextual
+QNT-003,TC-004,Quantum algorithms,Explicit
+QNT-003,TC-003,quantum simulation,Explicit
+QNT-003,TC-002,hybrid optimization software,Contextual
+QNT-003,AA-003,quantum-enhanced DFT,Contextual
+QNT-004,TD-001,Silicon-spin quantum computing,Explicit
+QNT-004,TD-007,quantum-classical infrastructure,Explicit
+QNT-004,PM-005,semiconductor spin qubits,Explicit
+QNT-004,TC-013,256-qubit upgrade planned,Contextual
+QNT-005,TD-003,Quantum networking,Explicit
+QNT-005,TD-004,quantum sensing,Explicit
+QNT-005,TD-007,quantum research infrastructure,Explicit
+QNT-006,TD-006,Post-quantum cryptography,Explicit
+QNT-006,TC-010,cryptographic key management,Explicit
+QNT-006,AA-004,EUCC EAL2 cybersecurity certification,Explicit
+QNT-007,TD-001,Continuous-variable photonic quantum computing,Explicit
+QNT-007,PM-002,Continuous-variable photonic quantum computing,Explicit
+QNT-007,CP-004,Continuous-variable photonic quantum computing,Explicit
+QNT-008,TD-001,Gate-based quantum optimization,Contextual
+QNT-008,TD-002,Aqarios Constrained Quantum Optimizer,Contextual
+QNT-008,TC-002,Gate-based quantum optimization,Explicit
+QNT-008,TC-004,FlexQAOA,Contextual
+QNT-008,AA-002,constrained combinatorial optimization,Explicit
+QNT-008,CP-001,Gate-based quantum optimization,Explicit
+QNT-009,TD-001,Photonic quantum computing,Explicit
+QNT-009,TD-003,quantum networking components,Explicit
+QNT-009,PM-002,Photonic quantum computing,Explicit
+QNT-010,TD-001,Super conducting quantum computing,Explicit
+QNT-010,PM-001,Super conducting quantum computing,Explicit
+QNT-010,TC-002,quantum optimization,Explicit
+QNT-010,AA-001,drug discovery,Explicit
+QNT-010,AA-005,Peer-reviewed research published,Contextual
+QNT-011,TD-001,Superconducting Quantum Computing,Explicit
+QNT-011,PM-001,Superconducting Quantum Computing,Explicit
+QNT-012,TD-001,Photonic quantum computing,Explicit
+QNT-012,TD-007,infrastructure co-design planned,Contextual
+QNT-012,PM-002,Photonic quantum computing,Explicit
+QNT-012,TC-008,quantum-classical HPC integration,Explicit
+QNT-012,CP-006,quantum-classical HPC integration,Explicit
+QNT-013,TD-001,Trapped-ion quantum computing,Explicit
+QNT-013,PM-004,Trapped-ion quantum computing,Explicit
+QNT-013,TC-007,fault-tolerant system and AI data-center integration planned,Explicit
+QNT-013,TC-008,quantum-AI hybrid supercomputing,Contextual
+QNT-013,CP-007,quantum-AI hybrid supercomputing,Explicit
+QNT-014,TD-001,Quantum computing,Explicit
+QNT-014,TD-003,quantum networking,Explicit
+QNT-014,TD-004,quantum sensing,Explicit
+QNT-014,TD-005,quantum security,Explicit
+QNT-014,AA-006,public sector sales channel established,Explicit
+QNT-015,TD-001,Superconducting quantum computing,Explicit
+QNT-015,PM-001,Superconducting quantum computing,Explicit
+QNT-016,TD-001,Superconducting quantum computing,Explicit
+QNT-016,TD-007,co-design platform planned,Contextual
+QNT-016,PM-001,Superconducting quantum computing,Explicit
+QNT-016,TC-008,quantum-classical HPC integration,Explicit
+QNT-016,TC-012,modular quantum architectures,Contextual
+QNT-016,CP-006,quantum-classical HPC integration,Explicit
+QNT-017,TD-002,GPU-accelerated quantum error-correction software,Explicit
+QNT-017,TC-001,qLDPC decoding,Contextual
+QNT-017,TC-008,quantum-classical HPC,Explicit
+QNT-017,CP-006,quantum-classical HPC,Explicit
+QNT-018,TD-001,Superconducting quantum computing,Explicit
+QNT-018,PM-001,Superconducting quantum computing,Explicit
+QNT-018,TC-001,quantum error correction,Explicit
+QNT-018,TC-008,quantum-HPC integration,Explicit
+QNT-018,TC-013,"1,000-plus-qubit configurations planned",Contextual
+QNT-018,CP-006,quantum-HPC integration,Explicit
+QNT-019,TD-001,Neutral-atom quantum computing,Explicit
+QNT-019,PM-003,Neutral-atom quantum computing,Explicit
+QNT-019,TC-003,analog quantum simulation,Explicit
+QNT-019,AA-005,Prethermal Dynamical Phase Transitions,Contextual
+QNT-019,CP-003,analog quantum simulation,Explicit
+QNT-020,TD-001,Superconducting quantum computing,Explicit
+QNT-020,PM-001,Superconducting quantum computing,Explicit
+QNT-020,TC-014,quantum contextuality,Explicit
+QNT-020,TC-006,quantum hardware benchmarking,Explicit
+QNT-020,AA-005,measurement contextuality,Contextual
+QNT-021,TD-001,Sqale neutral-atom computing,Explicit
+QNT-021,TD-002,Superstaq quantum software,Explicit
+QNT-021,TD-003,xQNA quantum networking,Explicit
+QNT-021,PM-003,Sqale neutral-atom computing,Explicit
+QNT-021,TC-011,Quantum Networking Interoperability,Explicit
+QNT-022,TD-001,Neutral-atom quantum computing,Explicit
+QNT-022,PM-003,Neutral-atom quantum computing,Explicit
+QNT-022,TC-001,parity-based quantum error correction,Explicit
+QNT-022,TC-007,fault-tolerant quantum computing,Explicit
+QNT-023,TD-001,Quantum circuit optimization,Contextual
+QNT-023,TC-002,Quantum circuit optimization,Explicit
+QNT-023,TC-005,AI-assisted quantum control,Explicit
+QNT-023,TC-009,AI-assisted quantum control,Contextual
+QNT-023,TC-001,quantum error correction,Explicit
+QNT-023,CP-001,Quantum circuit optimization,Contextual
+QNT-024,TD-001,AI-assisted quantum computing,Explicit
+QNT-024,TC-009,AI-assisted quantum computing,Explicit
+QNT-024,TC-004,quantum algorithms,Explicit
+QNT-024,TC-001,quantum error correction,Explicit
+QNT-024,TC-003,classical quantum simulation,Explicit
+QNT-024,CP-008,classical quantum simulation,Explicit
+QNT-025,TD-001,Neutral-atom quantum computing,Explicit
+QNT-025,PM-003,Neutral-atom quantum computing,Explicit
+QNT-025,TC-012,quantum hardware and systems integration,Explicit
+QNT-025,TC-013,research and hardware scaling objectives announced,Explicit
