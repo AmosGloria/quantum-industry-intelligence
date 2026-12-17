@@ -1,0 +1,40 @@
+Organisation ID,Organisation Name,Associated_Records,Technology_Associations,Unique_Technologies,Dimensions,Explicit_Associations,Contextual_Associations,Direct_Attributions,Contextual Share (%)
+ORG-012,IBM,4,14,8,4,11,3,0,21.43
+ORG-001,AMD,2,9,7,4,7,2,0,22.22
+ORG-002,Aqarios GmbH,1,6,6,4,3,3,0,50.0
+ORG-004,BlueQubit,1,6,6,3,6,0,0,0.0
+ORG-008,Fermilab,1,6,6,4,4,2,0,33.33
+ORG-010,HAIQ Consortium,1,6,6,3,3,3,0,50.0
+ORG-013,IQM Quantum Computers,1,6,6,4,5,1,0,16.67
+ORG-017,Leiden University,1,6,6,3,3,3,0,50.0
+ORG-020,NVIDIA,1,6,6,4,4,2,0,33.33
+ORG-021,National Quantum Computing Center (NQCC),1,6,6,3,3,3,0,50.0
+ORG-024,Phasecraft,1,6,6,3,3,3,0,50.0
+ORG-005,Carahsoft Technology Corp,1,5,5,2,5,0,0,0.0
+ORG-006,D-Wave Quantum,1,5,5,3,4,1,0,20.0
+ORG-009,Google Quantum AI,1,5,5,4,4,1,0,20.0
+ORG-014,Infleqtion,1,5,5,3,5,0,0,0.0
+ORG-015,IonQ,1,5,5,2,5,0,0,0.0
+ORG-016,Lawrence Berkeley National Lab,1,5,5,5,4,1,0,20.0
+ORG-025,PsiQuantum,1,5,5,4,4,1,0,20.0
+ORG-026,Q-CTRL,1,5,5,4,4,1,0,20.0
+ORG-028,QuEra Computing,1,5,5,5,4,1,0,20.0
+ORG-030,Quantinuum,1,5,5,4,4,1,0,20.0
+ORG-032,Qubit Pharmaceuticals,1,5,5,4,4,1,0,20.0
+ORG-034,RIKEN,1,5,5,4,4,1,0,20.0
+ORG-035,Sorbonne Université,1,5,5,4,4,1,0,20.0
+ORG-039,memQ,1,5,5,3,5,0,0,0.0
+ORG-003,Atom Computing,1,4,4,3,4,0,0,0.0
+ORG-007,Diraq,1,4,4,3,3,1,0,25.0
+ORG-022,ParityQC,1,4,4,3,4,0,0,0.0
+ORG-023,Pasqal,1,4,4,3,4,0,0,0.0
+ORG-036,Thales Nederland,1,4,4,3,4,0,0,0.0
+ORG-011,Hermes-Epitek,1,3,3,2,3,0,0,0.0
+ORG-018,MEEZA,1,3,3,2,3,0,0,0.0
+ORG-019,Mekdam Holding Group,1,3,3,2,3,0,0,0.0
+ORG-027,Qluster,1,3,3,3,3,0,0,0.0
+ORG-029,Quandela,1,3,3,2,3,0,0,0.0
+ORG-031,Quantum XChange,1,3,3,3,3,0,0,0.0
+ORG-033,Quint Computing,1,3,3,3,3,0,0,0.0
+ORG-037,UK Government,1,3,3,1,3,0,0,0.0
+ORG-038,UK Research and Innovation (UKRI),1,3,3,1,3,0,0,0.0

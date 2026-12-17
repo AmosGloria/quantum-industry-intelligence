@@ -1,0 +1,57 @@
+Dimension,Technology Label,Attribution Type,Associations
+Application Area,Scientific Research,Record-Level Association,6
+Application Area,Drug Discovery,Record-Level Association,3
+Application Area,Materials and Molecular Simulation,Partnership-Level Association,2
+Application Area,Public Sector Solutions,Partnership-Level Association,2
+Application Area,Combinatorial Optimisation,Record-Level Association,1
+Application Area,Cybersecurity,Record-Level Association,1
+Computing Paradigm,Quantum-HPC Computing,Partnership-Level Association,7
+Computing Paradigm,Gate-Based Quantum Computing,Record-Level Association,3
+Computing Paradigm,Analog Quantum Computing,Record-Level Association,2
+Computing Paradigm,Quantum-AI Hybrid Computing,Partnership-Level Association,2
+Computing Paradigm,Classical Quantum Simulation,Record-Level Association,1
+Computing Paradigm,Continuous-Variable Quantum Computing,Record-Level Association,1
+Computing Paradigm,Hybrid Quantum-Classical Computing,Record-Level Association,1
+Computing Paradigm,Quantum Annealing,Record-Level Association,1
+Computing Paradigm,Quantum-HPC Computing,Record-Level Association,1
+Physical Modality,Superconducting,Record-Level Association,8
+Physical Modality,Neutral Atom,Record-Level Association,6
+Physical Modality,Photonic,Partnership-Level Association,6
+Physical Modality,Superconducting,Partnership-Level Association,3
+Physical Modality,Neutral Atom,Partnership-Level Association,2
+Physical Modality,Trapped Ion,Partnership-Level Association,2
+Physical Modality,Photonic,Record-Level Association,1
+Physical Modality,Silicon Spin,Record-Level Association,1
+Technology Capability,Quantum-Classical Integration,Partnership-Level Association,9
+Technology Capability,Quantum Error Correction,Record-Level Association,8
+Technology Capability,Quantum Optimisation,Record-Level Association,7
+Technology Capability,AI-Assisted Quantum Computing,Record-Level Association,3
+Technology Capability,Fault-Tolerant Computing,Record-Level Association,3
+Technology Capability,Hardware and Systems Integration,Partnership-Level Association,3
+Technology Capability,Quantum Hardware Scaling,Record-Level Association,3
+Technology Capability,Quantum Simulation,Record-Level Association,3
+Technology Capability,Fault-Tolerant Computing,Partnership-Level Association,2
+Technology Capability,Quantum Algorithms,Partnership-Level Association,2
+Technology Capability,Quantum Algorithms,Record-Level Association,2
+Technology Capability,Quantum Control,Record-Level Association,2
+Technology Capability,Quantum Error Correction,Partnership-Level Association,2
+Technology Capability,Quantum Interoperability,Partnership-Level Association,2
+Technology Capability,Quantum Optimisation,Partnership-Level Association,2
+Technology Capability,Quantum Simulation,Partnership-Level Association,2
+Technology Capability,Cryptographic Key Management,Record-Level Association,1
+Technology Capability,Hardware and Systems Integration,Record-Level Association,1
+Technology Capability,Quantum Contextuality,Record-Level Association,1
+Technology Capability,Quantum Hardware Benchmarking,Record-Level Association,1
+Technology Capability,Quantum-Classical Integration,Record-Level Association,1
+Technology Domain,Quantum Computing,Record-Level Association,21
+Technology Domain,Quantum Computing,Partnership-Level Association,17
+Technology Domain,Quantum Networking,Partnership-Level Association,8
+Technology Domain,Quantum Software,Partnership-Level Association,6
+Technology Domain,Quantum Infrastructure,Partnership-Level Association,5
+Technology Domain,Quantum Infrastructure,Record-Level Association,3
+Technology Domain,Quantum Networking,Record-Level Association,2
+Technology Domain,Quantum Security,Partnership-Level Association,2
+Technology Domain,Quantum Sensing,Partnership-Level Association,2
+Technology Domain,Quantum Sensing,Record-Level Association,2
+Technology Domain,Quantum Software,Record-Level Association,2
+Technology Domain,Post-Quantum Cryptography,Record-Level Association,1

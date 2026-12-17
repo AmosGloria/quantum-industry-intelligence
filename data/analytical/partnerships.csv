@@ -1,0 +1,91 @@
+Record ID,Organisation ID,Organisation Name,Technology ID,Dimension,Technology Label,Evidence,Assignment Basis
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),AA-003,Application Area,Materials and Molecular Simulation,quantum-enhanced DFT,Contextual
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-002,Technology Capability,Quantum Optimisation,hybrid optimization software,Contextual
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-003,Technology Capability,Quantum Simulation,quantum simulation,Explicit
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-004,Technology Capability,Quantum Algorithms,Quantum algorithms,Explicit
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TD-001,Technology Domain,Quantum Computing,Quantum algorithms,Contextual
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TD-002,Technology Domain,Quantum Software,quantum software,Explicit
+QNT-003,ORG-024,Phasecraft,AA-003,Application Area,Materials and Molecular Simulation,quantum-enhanced DFT,Contextual
+QNT-003,ORG-024,Phasecraft,TC-002,Technology Capability,Quantum Optimisation,hybrid optimization software,Contextual
+QNT-003,ORG-024,Phasecraft,TC-003,Technology Capability,Quantum Simulation,quantum simulation,Explicit
+QNT-003,ORG-024,Phasecraft,TC-004,Technology Capability,Quantum Algorithms,Quantum algorithms,Explicit
+QNT-003,ORG-024,Phasecraft,TD-001,Technology Domain,Quantum Computing,Quantum algorithms,Contextual
+QNT-003,ORG-024,Phasecraft,TD-002,Technology Domain,Quantum Software,quantum software,Explicit
+QNT-009,ORG-011,Hermes-Epitek,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-009,ORG-011,Hermes-Epitek,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-009,ORG-011,Hermes-Epitek,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit
+QNT-009,ORG-018,MEEZA,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-009,ORG-018,MEEZA,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-009,ORG-018,MEEZA,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit
+QNT-009,ORG-019,Mekdam Holding Group,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-009,ORG-019,Mekdam Holding Group,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-009,ORG-019,Mekdam Holding Group,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit
+QNT-009,ORG-029,Quandela,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-009,ORG-029,Quandela,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-009,ORG-029,Quandela,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit
+QNT-012,ORG-001,AMD,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit
+QNT-012,ORG-001,AMD,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-012,ORG-001,AMD,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit
+QNT-012,ORG-001,AMD,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-012,ORG-001,AMD,TD-007,Technology Domain,Quantum Infrastructure,infrastructure co-design planned,Contextual
+QNT-012,ORG-025,PsiQuantum,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit
+QNT-012,ORG-025,PsiQuantum,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit
+QNT-012,ORG-025,PsiQuantum,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit
+QNT-012,ORG-025,PsiQuantum,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit
+QNT-012,ORG-025,PsiQuantum,TD-007,Technology Domain,Quantum Infrastructure,infrastructure co-design planned,Contextual
+QNT-013,ORG-030,Quantinuum,CP-007,Computing Paradigm,Quantum-AI Hybrid Computing,quantum-AI hybrid supercomputing,Explicit
+QNT-013,ORG-030,Quantinuum,PM-004,Physical Modality,Trapped Ion,Trapped-ion quantum computing,Explicit
+QNT-013,ORG-030,Quantinuum,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant system and AI data-center integration planned,Explicit
+QNT-013,ORG-030,Quantinuum,TC-008,Technology Capability,Quantum-Classical Integration,quantum-AI hybrid supercomputing,Contextual
+QNT-013,ORG-030,Quantinuum,TD-001,Technology Domain,Quantum Computing,Trapped-ion quantum computing,Explicit
+QNT-013,ORG-034,RIKEN,CP-007,Computing Paradigm,Quantum-AI Hybrid Computing,quantum-AI hybrid supercomputing,Explicit
+QNT-013,ORG-034,RIKEN,PM-004,Physical Modality,Trapped Ion,Trapped-ion quantum computing,Explicit
+QNT-013,ORG-034,RIKEN,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant system and AI data-center integration planned,Explicit
+QNT-013,ORG-034,RIKEN,TC-008,Technology Capability,Quantum-Classical Integration,quantum-AI hybrid supercomputing,Contextual
+QNT-013,ORG-034,RIKEN,TD-001,Technology Domain,Quantum Computing,Trapped-ion quantum computing,Explicit
+QNT-014,ORG-005,Carahsoft Technology Corp,AA-006,Application Area,Public Sector Solutions,public sector sales channel established,Explicit
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-001,Technology Domain,Quantum Computing,Quantum computing,Explicit
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-003,Technology Domain,Quantum Networking,quantum networking,Explicit
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-005,Technology Domain,Quantum Security,quantum security,Explicit
+QNT-014,ORG-015,IonQ,AA-006,Application Area,Public Sector Solutions,public sector sales channel established,Explicit
+QNT-014,ORG-015,IonQ,TD-001,Technology Domain,Quantum Computing,Quantum computing,Explicit
+QNT-014,ORG-015,IonQ,TD-003,Technology Domain,Quantum Networking,quantum networking,Explicit
+QNT-014,ORG-015,IonQ,TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit
+QNT-014,ORG-015,IonQ,TD-005,Technology Domain,Quantum Security,quantum security,Explicit
+QNT-016,ORG-008,Fermilab,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit
+QNT-016,ORG-008,Fermilab,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit
+QNT-016,ORG-008,Fermilab,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit
+QNT-016,ORG-008,Fermilab,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual
+QNT-016,ORG-008,Fermilab,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit
+QNT-016,ORG-008,Fermilab,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual
+QNT-016,ORG-012,IBM,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit
+QNT-016,ORG-012,IBM,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit
+QNT-016,ORG-012,IBM,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit
+QNT-016,ORG-012,IBM,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual
+QNT-016,ORG-012,IBM,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit
+QNT-016,ORG-012,IBM,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual
+QNT-016,ORG-020,NVIDIA,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit
+QNT-016,ORG-020,NVIDIA,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit
+QNT-016,ORG-020,NVIDIA,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit
+QNT-016,ORG-020,NVIDIA,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual
+QNT-016,ORG-020,NVIDIA,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit
+QNT-016,ORG-020,NVIDIA,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual
+QNT-017,ORG-001,AMD,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC,Explicit
+QNT-017,ORG-001,AMD,TC-001,Technology Capability,Quantum Error Correction,qLDPC decoding,Contextual
+QNT-017,ORG-001,AMD,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC,Explicit
+QNT-017,ORG-001,AMD,TD-002,Technology Domain,Quantum Software,GPU-accelerated quantum error-correction software,Explicit
+QNT-017,ORG-012,IBM,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC,Explicit
+QNT-017,ORG-012,IBM,TC-001,Technology Capability,Quantum Error Correction,qLDPC decoding,Contextual
+QNT-017,ORG-012,IBM,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC,Explicit
+QNT-017,ORG-012,IBM,TD-002,Technology Domain,Quantum Software,GPU-accelerated quantum error-correction software,Explicit
+QNT-021,ORG-014,Infleqtion,PM-003,Physical Modality,Neutral Atom,Sqale neutral-atom computing,Explicit
+QNT-021,ORG-014,Infleqtion,TC-011,Technology Capability,Quantum Interoperability,Quantum Networking Interoperability,Explicit
+QNT-021,ORG-014,Infleqtion,TD-001,Technology Domain,Quantum Computing,Sqale neutral-atom computing,Explicit
+QNT-021,ORG-014,Infleqtion,TD-002,Technology Domain,Quantum Software,Superstaq quantum software,Explicit
+QNT-021,ORG-014,Infleqtion,TD-003,Technology Domain,Quantum Networking,xQNA quantum networking,Explicit
+QNT-021,ORG-039,memQ,PM-003,Physical Modality,Neutral Atom,Sqale neutral-atom computing,Explicit
+QNT-021,ORG-039,memQ,TC-011,Technology Capability,Quantum Interoperability,Quantum Networking Interoperability,Explicit
+QNT-021,ORG-039,memQ,TD-001,Technology Domain,Quantum Computing,Sqale neutral-atom computing,Explicit
+QNT-021,ORG-039,memQ,TD-002,Technology Domain,Quantum Software,Superstaq quantum software,Explicit
+QNT-021,ORG-039,memQ,TD-003,Technology Domain,Quantum Networking,xQNA quantum networking,Explicit

@@ -1,0 +1,195 @@
+Record ID,Organisation ID,Organisation Name,Technology ID,Dimension,Technology Label,Evidence,Assignment Basis,Primary Category,Attribution Type
+QNT-001,ORG-033,Quint Computing,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-001,ORG-033,Quint Computing,TC-001,Technology Capability,Quantum Error Correction,hardware-level quantum error correction,Explicit,Funding & Investment,Record-Level Association
+QNT-001,ORG-033,Quint Computing,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-002,ORG-006,D-Wave Quantum,CP-002,Computing Paradigm,Quantum Annealing,quantum annealing,Explicit,Software,Record-Level Association
+QNT-002,ORG-006,D-Wave Quantum,CP-005,Computing Paradigm,Hybrid Quantum-Classical Computing,Hybrid quantum-classical optimization,Explicit,Software,Record-Level Association
+QNT-002,ORG-006,D-Wave Quantum,TC-002,Technology Capability,Quantum Optimisation,Hybrid quantum-classical optimization,Explicit,Software,Record-Level Association
+QNT-002,ORG-006,D-Wave Quantum,TD-001,Technology Domain,Quantum Computing,quantum annealing,Contextual,Software,Record-Level Association
+QNT-002,ORG-006,D-Wave Quantum,TD-002,Technology Domain,Quantum Software,optimization software,Explicit,Software,Record-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),AA-003,Application Area,Materials and Molecular Simulation,quantum-enhanced DFT,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-002,Technology Capability,Quantum Optimisation,hybrid optimization software,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-003,Technology Capability,Quantum Simulation,quantum simulation,Explicit,Partnerships,Partnership-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TC-004,Technology Capability,Quantum Algorithms,Quantum algorithms,Explicit,Partnerships,Partnership-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TD-001,Technology Domain,Quantum Computing,Quantum algorithms,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-021,National Quantum Computing Center (NQCC),TD-002,Technology Domain,Quantum Software,quantum software,Explicit,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,AA-003,Application Area,Materials and Molecular Simulation,quantum-enhanced DFT,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,TC-002,Technology Capability,Quantum Optimisation,hybrid optimization software,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,TC-003,Technology Capability,Quantum Simulation,quantum simulation,Explicit,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,TC-004,Technology Capability,Quantum Algorithms,Quantum algorithms,Explicit,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,TD-001,Technology Domain,Quantum Computing,Quantum algorithms,Contextual,Partnerships,Partnership-Level Association
+QNT-003,ORG-024,Phasecraft,TD-002,Technology Domain,Quantum Software,quantum software,Explicit,Partnerships,Partnership-Level Association
+QNT-004,ORG-007,Diraq,PM-005,Physical Modality,Silicon Spin,semiconductor spin qubits,Explicit,Hardware,Record-Level Association
+QNT-004,ORG-007,Diraq,TC-013,Technology Capability,Quantum Hardware Scaling,256-qubit upgrade planned,Contextual,Hardware,Record-Level Association
+QNT-004,ORG-007,Diraq,TD-001,Technology Domain,Quantum Computing,Silicon-spin quantum computing,Explicit,Hardware,Record-Level Association
+QNT-004,ORG-007,Diraq,TD-007,Technology Domain,Quantum Infrastructure,quantum-classical infrastructure,Explicit,Hardware,Record-Level Association
+QNT-005,ORG-037,UK Government,TD-003,Technology Domain,Quantum Networking,Quantum networking,Explicit,Funding & Investment,Record-Level Association
+QNT-005,ORG-037,UK Government,TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit,Funding & Investment,Record-Level Association
+QNT-005,ORG-037,UK Government,TD-007,Technology Domain,Quantum Infrastructure,quantum research infrastructure,Explicit,Funding & Investment,Record-Level Association
+QNT-005,ORG-038,UK Research and Innovation (UKRI),TD-003,Technology Domain,Quantum Networking,Quantum networking,Explicit,Funding & Investment,Record-Level Association
+QNT-005,ORG-038,UK Research and Innovation (UKRI),TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit,Funding & Investment,Record-Level Association
+QNT-005,ORG-038,UK Research and Innovation (UKRI),TD-007,Technology Domain,Quantum Infrastructure,quantum research infrastructure,Explicit,Funding & Investment,Record-Level Association
+QNT-006,ORG-031,Quantum XChange,AA-004,Application Area,Cybersecurity,EUCC EAL2 cybersecurity certification,Explicit,Software,Record-Level Association
+QNT-006,ORG-031,Quantum XChange,TC-010,Technology Capability,Cryptographic Key Management,cryptographic key management,Explicit,Software,Record-Level Association
+QNT-006,ORG-031,Quantum XChange,TD-006,Technology Domain,Post-Quantum Cryptography,Post-quantum cryptography,Explicit,Software,Record-Level Association
+QNT-007,ORG-027,Qluster,CP-004,Computing Paradigm,Continuous-Variable Quantum Computing,Continuous-variable photonic quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-007,ORG-027,Qluster,PM-002,Physical Modality,Photonic,Continuous-variable photonic quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-007,ORG-027,Qluster,TD-001,Technology Domain,Quantum Computing,Continuous-variable photonic quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,AA-002,Application Area,Combinatorial Optimisation,constrained combinatorial optimization,Explicit,Software,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,CP-001,Computing Paradigm,Gate-Based Quantum Computing,Gate-based quantum optimization,Explicit,Software,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,TC-002,Technology Capability,Quantum Optimisation,Gate-based quantum optimization,Explicit,Software,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,TC-004,Technology Capability,Quantum Algorithms,FlexQAOA,Contextual,Software,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,TD-001,Technology Domain,Quantum Computing,Gate-based quantum optimization,Contextual,Software,Record-Level Association
+QNT-008,ORG-002,Aqarios GmbH,TD-002,Technology Domain,Quantum Software,Aqarios Constrained Quantum Optimizer,Contextual,Software,Record-Level Association
+QNT-009,ORG-011,Hermes-Epitek,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-011,Hermes-Epitek,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-011,Hermes-Epitek,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-018,MEEZA,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-018,MEEZA,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-018,MEEZA,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-019,Mekdam Holding Group,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-019,Mekdam Holding Group,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-019,Mekdam Holding Group,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-029,Quandela,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-029,Quandela,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-009,ORG-029,Quandela,TD-003,Technology Domain,Quantum Networking,quantum networking components,Explicit,Partnerships,Partnership-Level Association
+QNT-010,ORG-026,Q-CTRL,AA-001,Application Area,Drug Discovery,drug discovery,Explicit,Research,Record-Level Association
+QNT-010,ORG-026,Q-CTRL,AA-005,Application Area,Scientific Research,Peer-reviewed research published,Contextual,Research,Record-Level Association
+QNT-010,ORG-026,Q-CTRL,PM-001,Physical Modality,Superconducting,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-010,ORG-026,Q-CTRL,TC-002,Technology Capability,Quantum Optimisation,quantum optimization,Explicit,Research,Record-Level Association
+QNT-010,ORG-026,Q-CTRL,TD-001,Technology Domain,Quantum Computing,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-010,ORG-032,Qubit Pharmaceuticals,AA-001,Application Area,Drug Discovery,drug discovery,Explicit,Research,Record-Level Association
+QNT-010,ORG-032,Qubit Pharmaceuticals,AA-005,Application Area,Scientific Research,Peer-reviewed research published,Contextual,Research,Record-Level Association
+QNT-010,ORG-032,Qubit Pharmaceuticals,PM-001,Physical Modality,Superconducting,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-010,ORG-032,Qubit Pharmaceuticals,TC-002,Technology Capability,Quantum Optimisation,quantum optimization,Explicit,Research,Record-Level Association
+QNT-010,ORG-032,Qubit Pharmaceuticals,TD-001,Technology Domain,Quantum Computing,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-010,ORG-035,Sorbonne Université,AA-001,Application Area,Drug Discovery,drug discovery,Explicit,Research,Record-Level Association
+QNT-010,ORG-035,Sorbonne Université,AA-005,Application Area,Scientific Research,Peer-reviewed research published,Contextual,Research,Record-Level Association
+QNT-010,ORG-035,Sorbonne Université,PM-001,Physical Modality,Superconducting,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-010,ORG-035,Sorbonne Université,TC-002,Technology Capability,Quantum Optimisation,quantum optimization,Explicit,Research,Record-Level Association
+QNT-010,ORG-035,Sorbonne Université,TD-001,Technology Domain,Quantum Computing,Super conducting quantum computing,Explicit,Research,Record-Level Association
+QNT-011,ORG-012,IBM,PM-001,Physical Modality,Superconducting,Superconducting Quantum Computing,Explicit,Hardware,Record-Level Association
+QNT-011,ORG-012,IBM,TD-001,Technology Domain,Quantum Computing,Superconducting Quantum Computing,Explicit,Hardware,Record-Level Association
+QNT-012,ORG-001,AMD,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-001,AMD,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-001,AMD,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-001,AMD,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-001,AMD,TD-007,Technology Domain,Quantum Infrastructure,infrastructure co-design planned,Contextual,Partnerships,Partnership-Level Association
+QNT-012,ORG-025,PsiQuantum,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-025,PsiQuantum,PM-002,Physical Modality,Photonic,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-025,PsiQuantum,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-025,PsiQuantum,TD-001,Technology Domain,Quantum Computing,Photonic quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-012,ORG-025,PsiQuantum,TD-007,Technology Domain,Quantum Infrastructure,infrastructure co-design planned,Contextual,Partnerships,Partnership-Level Association
+QNT-013,ORG-030,Quantinuum,CP-007,Computing Paradigm,Quantum-AI Hybrid Computing,quantum-AI hybrid supercomputing,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-030,Quantinuum,PM-004,Physical Modality,Trapped Ion,Trapped-ion quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-030,Quantinuum,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant system and AI data-center integration planned,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-030,Quantinuum,TC-008,Technology Capability,Quantum-Classical Integration,quantum-AI hybrid supercomputing,Contextual,Partnerships,Partnership-Level Association
+QNT-013,ORG-030,Quantinuum,TD-001,Technology Domain,Quantum Computing,Trapped-ion quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-034,RIKEN,CP-007,Computing Paradigm,Quantum-AI Hybrid Computing,quantum-AI hybrid supercomputing,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-034,RIKEN,PM-004,Physical Modality,Trapped Ion,Trapped-ion quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-034,RIKEN,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant system and AI data-center integration planned,Explicit,Partnerships,Partnership-Level Association
+QNT-013,ORG-034,RIKEN,TC-008,Technology Capability,Quantum-Classical Integration,quantum-AI hybrid supercomputing,Contextual,Partnerships,Partnership-Level Association
+QNT-013,ORG-034,RIKEN,TD-001,Technology Domain,Quantum Computing,Trapped-ion quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-005,Carahsoft Technology Corp,AA-006,Application Area,Public Sector Solutions,public sector sales channel established,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-001,Technology Domain,Quantum Computing,Quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-003,Technology Domain,Quantum Networking,quantum networking,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-005,Carahsoft Technology Corp,TD-005,Technology Domain,Quantum Security,quantum security,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-015,IonQ,AA-006,Application Area,Public Sector Solutions,public sector sales channel established,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-015,IonQ,TD-001,Technology Domain,Quantum Computing,Quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-015,IonQ,TD-003,Technology Domain,Quantum Networking,quantum networking,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-015,IonQ,TD-004,Technology Domain,Quantum Sensing,quantum sensing,Explicit,Partnerships,Partnership-Level Association
+QNT-014,ORG-015,IonQ,TD-005,Technology Domain,Quantum Security,quantum security,Explicit,Partnerships,Partnership-Level Association
+QNT-015,ORG-012,IBM,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Hardware,Record-Level Association
+QNT-015,ORG-012,IBM,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Hardware,Record-Level Association
+QNT-016,ORG-008,Fermilab,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-008,Fermilab,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-008,Fermilab,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-008,Fermilab,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual,Partnerships,Partnership-Level Association
+QNT-016,ORG-008,Fermilab,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-008,Fermilab,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-012,IBM,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC integration,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,TC-012,Technology Capability,Hardware and Systems Integration,modular quantum architectures,Contextual,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Partnerships,Partnership-Level Association
+QNT-016,ORG-020,NVIDIA,TD-007,Technology Domain,Quantum Infrastructure,co-design platform planned,Contextual,Partnerships,Partnership-Level Association
+QNT-017,ORG-001,AMD,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC,Explicit,Partnerships,Partnership-Level Association
+QNT-017,ORG-001,AMD,TC-001,Technology Capability,Quantum Error Correction,qLDPC decoding,Contextual,Partnerships,Partnership-Level Association
+QNT-017,ORG-001,AMD,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC,Explicit,Partnerships,Partnership-Level Association
+QNT-017,ORG-001,AMD,TD-002,Technology Domain,Quantum Software,GPU-accelerated quantum error-correction software,Explicit,Partnerships,Partnership-Level Association
+QNT-017,ORG-012,IBM,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-classical HPC,Explicit,Partnerships,Partnership-Level Association
+QNT-017,ORG-012,IBM,TC-001,Technology Capability,Quantum Error Correction,qLDPC decoding,Contextual,Partnerships,Partnership-Level Association
+QNT-017,ORG-012,IBM,TC-008,Technology Capability,Quantum-Classical Integration,quantum-classical HPC,Explicit,Partnerships,Partnership-Level Association
+QNT-017,ORG-012,IBM,TD-002,Technology Domain,Quantum Software,GPU-accelerated quantum error-correction software,Explicit,Partnerships,Partnership-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,CP-006,Computing Paradigm,Quantum-HPC Computing,quantum-HPC integration,Explicit,Hardware,Record-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Hardware,Record-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,TC-001,Technology Capability,Quantum Error Correction,quantum error correction,Explicit,Hardware,Record-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,TC-008,Technology Capability,Quantum-Classical Integration,quantum-HPC integration,Explicit,Hardware,Record-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,TC-013,Technology Capability,Quantum Hardware Scaling,"1,000-plus-qubit configurations planned",Contextual,Hardware,Record-Level Association
+QNT-018,ORG-013,IQM Quantum Computers,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Hardware,Record-Level Association
+QNT-019,ORG-016,Lawrence Berkeley National Lab,AA-005,Application Area,Scientific Research,Prethermal Dynamical Phase Transitions,Contextual,Research,Record-Level Association
+QNT-019,ORG-016,Lawrence Berkeley National Lab,CP-003,Computing Paradigm,Analog Quantum Computing,analog quantum simulation,Explicit,Research,Record-Level Association
+QNT-019,ORG-016,Lawrence Berkeley National Lab,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-019,ORG-016,Lawrence Berkeley National Lab,TC-003,Technology Capability,Quantum Simulation,analog quantum simulation,Explicit,Research,Record-Level Association
+QNT-019,ORG-016,Lawrence Berkeley National Lab,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-019,ORG-028,QuEra Computing,AA-005,Application Area,Scientific Research,Prethermal Dynamical Phase Transitions,Contextual,Research,Record-Level Association
+QNT-019,ORG-028,QuEra Computing,CP-003,Computing Paradigm,Analog Quantum Computing,analog quantum simulation,Explicit,Research,Record-Level Association
+QNT-019,ORG-028,QuEra Computing,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-019,ORG-028,QuEra Computing,TC-003,Technology Capability,Quantum Simulation,analog quantum simulation,Explicit,Research,Record-Level Association
+QNT-019,ORG-028,QuEra Computing,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-020,ORG-009,Google Quantum AI,AA-005,Application Area,Scientific Research,measurement contextuality,Contextual,Research,Record-Level Association
+QNT-020,ORG-009,Google Quantum AI,PM-001,Physical Modality,Superconducting,Superconducting quantum computing,Explicit,Research,Record-Level Association
+QNT-020,ORG-009,Google Quantum AI,TC-006,Technology Capability,Quantum Hardware Benchmarking,quantum hardware benchmarking,Explicit,Research,Record-Level Association
+QNT-020,ORG-009,Google Quantum AI,TC-014,Technology Capability,Quantum Contextuality,quantum contextuality,Explicit,Research,Record-Level Association
+QNT-020,ORG-009,Google Quantum AI,TD-001,Technology Domain,Quantum Computing,Superconducting quantum computing,Explicit,Research,Record-Level Association
+QNT-021,ORG-014,Infleqtion,PM-003,Physical Modality,Neutral Atom,Sqale neutral-atom computing,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-014,Infleqtion,TC-011,Technology Capability,Quantum Interoperability,Quantum Networking Interoperability,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-014,Infleqtion,TD-001,Technology Domain,Quantum Computing,Sqale neutral-atom computing,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-014,Infleqtion,TD-002,Technology Domain,Quantum Software,Superstaq quantum software,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-014,Infleqtion,TD-003,Technology Domain,Quantum Networking,xQNA quantum networking,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-039,memQ,PM-003,Physical Modality,Neutral Atom,Sqale neutral-atom computing,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-039,memQ,TC-011,Technology Capability,Quantum Interoperability,Quantum Networking Interoperability,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-039,memQ,TD-001,Technology Domain,Quantum Computing,Sqale neutral-atom computing,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-039,memQ,TD-002,Technology Domain,Quantum Software,Superstaq quantum software,Explicit,Partnerships,Partnership-Level Association
+QNT-021,ORG-039,memQ,TD-003,Technology Domain,Quantum Networking,xQNA quantum networking,Explicit,Partnerships,Partnership-Level Association
+QNT-022,ORG-022,ParityQC,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-022,ParityQC,TC-001,Technology Capability,Quantum Error Correction,parity-based quantum error correction,Explicit,Research,Record-Level Association
+QNT-022,ORG-022,ParityQC,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-022,ParityQC,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-023,Pasqal,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-023,Pasqal,TC-001,Technology Capability,Quantum Error Correction,parity-based quantum error correction,Explicit,Research,Record-Level Association
+QNT-022,ORG-023,Pasqal,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-023,Pasqal,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-036,Thales Nederland,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-036,Thales Nederland,TC-001,Technology Capability,Quantum Error Correction,parity-based quantum error correction,Explicit,Research,Record-Level Association
+QNT-022,ORG-036,Thales Nederland,TC-007,Technology Capability,Fault-Tolerant Computing,fault-tolerant quantum computing,Explicit,Research,Record-Level Association
+QNT-022,ORG-036,Thales Nederland,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Research,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,CP-001,Computing Paradigm,Gate-Based Quantum Computing,Quantum circuit optimization,Contextual,Funding & Investment,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,TC-001,Technology Capability,Quantum Error Correction,quantum error correction,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,TC-002,Technology Capability,Quantum Optimisation,Quantum circuit optimization,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,TC-005,Technology Capability,Quantum Control,AI-assisted quantum control,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,TC-009,Technology Capability,AI-Assisted Quantum Computing,AI-assisted quantum control,Contextual,Funding & Investment,Record-Level Association
+QNT-023,ORG-010,HAIQ Consortium,TD-001,Technology Domain,Quantum Computing,Quantum circuit optimization,Contextual,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,CP-001,Computing Paradigm,Gate-Based Quantum Computing,Quantum circuit optimization,Contextual,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,TC-001,Technology Capability,Quantum Error Correction,quantum error correction,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,TC-002,Technology Capability,Quantum Optimisation,Quantum circuit optimization,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,TC-005,Technology Capability,Quantum Control,AI-assisted quantum control,Explicit,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,TC-009,Technology Capability,AI-Assisted Quantum Computing,AI-assisted quantum control,Contextual,Funding & Investment,Record-Level Association
+QNT-023,ORG-017,Leiden University,TD-001,Technology Domain,Quantum Computing,Quantum circuit optimization,Contextual,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,CP-008,Computing Paradigm,Classical Quantum Simulation,classical quantum simulation,Explicit,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,TC-001,Technology Capability,Quantum Error Correction,quantum error correction,Explicit,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,TC-003,Technology Capability,Quantum Simulation,classical quantum simulation,Explicit,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,TC-004,Technology Capability,Quantum Algorithms,quantum algorithms,Explicit,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,TC-009,Technology Capability,AI-Assisted Quantum Computing,AI-assisted quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-024,ORG-004,BlueQubit,TD-001,Technology Domain,Quantum Computing,AI-assisted quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-025,ORG-003,Atom Computing,PM-003,Physical Modality,Neutral Atom,Neutral-atom quantum computing,Explicit,Funding & Investment,Record-Level Association
+QNT-025,ORG-003,Atom Computing,TC-012,Technology Capability,Hardware and Systems Integration,quantum hardware and systems integration,Explicit,Funding & Investment,Record-Level Association
+QNT-025,ORG-003,Atom Computing,TC-013,Technology Capability,Quantum Hardware Scaling,research and hardware scaling objectives announced,Explicit,Funding & Investment,Record-Level Association
+QNT-025,ORG-003,Atom Computing,TD-001,Technology Domain,Quantum Computing,Neutral-atom quantum computing,Explicit,Funding & Investment,Record-Level Association
