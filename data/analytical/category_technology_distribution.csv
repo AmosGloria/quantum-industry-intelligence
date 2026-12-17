@@ -1,0 +1,72 @@
+Primary Category,Dimension,Technology Label,Associated_Records,Associations
+Partnerships,Technology Domain,Quantum Computing,7,17
+Funding & Investment,Technology Domain,Quantum Computing,5,6
+Research,Technology Domain,Quantum Computing,4,9
+Partnerships,Technology Capability,Quantum-Classical Integration,4,9
+Hardware,Technology Domain,Quantum Computing,4,4
+Partnerships,Technology Domain,Quantum Networking,3,8
+Partnerships,Computing Paradigm,Quantum-HPC Computing,3,7
+Partnerships,Technology Domain,Quantum Software,3,6
+Research,Application Area,Scientific Research,3,6
+Funding & Investment,Technology Capability,Quantum Error Correction,3,4
+Hardware,Physical Modality,Superconducting,3,3
+Partnerships,Physical Modality,Photonic,2,6
+Research,Physical Modality,Neutral Atom,2,5
+Partnerships,Technology Domain,Quantum Infrastructure,2,5
+Research,Physical Modality,Superconducting,2,4
+Funding & Investment,Technology Capability,AI-Assisted Quantum Computing,2,3
+Software,Technology Domain,Quantum Computing,2,2
+Hardware,Technology Capability,Quantum Hardware Scaling,2,2
+Software,Technology Capability,Quantum Optimisation,2,2
+Software,Technology Domain,Quantum Software,2,2
+Research,Application Area,Drug Discovery,1,3
+Research,Technology Capability,Fault-Tolerant Computing,1,3
+Partnerships,Technology Capability,Hardware and Systems Integration,1,3
+Research,Technology Capability,Quantum Error Correction,1,3
+Research,Technology Capability,Quantum Optimisation,1,3
+Partnerships,Physical Modality,Superconducting,1,3
+Research,Computing Paradigm,Analog Quantum Computing,1,2
+Partnerships,Technology Capability,Fault-Tolerant Computing,1,2
+Funding & Investment,Computing Paradigm,Gate-Based Quantum Computing,1,2
+Partnerships,Application Area,Materials and Molecular Simulation,1,2
+Partnerships,Physical Modality,Neutral Atom,1,2
+Partnerships,Application Area,Public Sector Solutions,1,2
+Partnerships,Technology Capability,Quantum Algorithms,1,2
+Funding & Investment,Technology Capability,Quantum Control,1,2
+Partnerships,Technology Capability,Quantum Error Correction,1,2
+Funding & Investment,Technology Domain,Quantum Infrastructure,1,2
+Partnerships,Technology Capability,Quantum Interoperability,1,2
+Funding & Investment,Technology Domain,Quantum Networking,1,2
+Funding & Investment,Technology Capability,Quantum Optimisation,1,2
+Partnerships,Technology Capability,Quantum Optimisation,1,2
+Partnerships,Technology Domain,Quantum Security,1,2
+Funding & Investment,Technology Domain,Quantum Sensing,1,2
+Partnerships,Technology Domain,Quantum Sensing,1,2
+Partnerships,Technology Capability,Quantum Simulation,1,2
+Research,Technology Capability,Quantum Simulation,1,2
+Partnerships,Computing Paradigm,Quantum-AI Hybrid Computing,1,2
+Partnerships,Physical Modality,Trapped Ion,1,2
+Funding & Investment,Computing Paradigm,Classical Quantum Simulation,1,1
+Software,Application Area,Combinatorial Optimisation,1,1
+Funding & Investment,Computing Paradigm,Continuous-Variable Quantum Computing,1,1
+Software,Technology Capability,Cryptographic Key Management,1,1
+Software,Application Area,Cybersecurity,1,1
+Software,Computing Paradigm,Gate-Based Quantum Computing,1,1
+Funding & Investment,Technology Capability,Hardware and Systems Integration,1,1
+Software,Computing Paradigm,Hybrid Quantum-Classical Computing,1,1
+Funding & Investment,Physical Modality,Neutral Atom,1,1
+Funding & Investment,Physical Modality,Photonic,1,1
+Software,Technology Domain,Post-Quantum Cryptography,1,1
+Funding & Investment,Technology Capability,Quantum Algorithms,1,1
+Software,Technology Capability,Quantum Algorithms,1,1
+Software,Computing Paradigm,Quantum Annealing,1,1
+Research,Technology Capability,Quantum Contextuality,1,1
+Hardware,Technology Capability,Quantum Error Correction,1,1
+Research,Technology Capability,Quantum Hardware Benchmarking,1,1
+Funding & Investment,Technology Capability,Quantum Hardware Scaling,1,1
+Hardware,Technology Domain,Quantum Infrastructure,1,1
+Funding & Investment,Technology Capability,Quantum Simulation,1,1
+Hardware,Technology Capability,Quantum-Classical Integration,1,1
+Hardware,Computing Paradigm,Quantum-HPC Computing,1,1
+Hardware,Physical Modality,Silicon Spin,1,1
+Funding & Investment,Physical Modality,Superconducting,1,1

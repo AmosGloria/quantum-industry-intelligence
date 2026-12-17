@@ -1,0 +1,52 @@
+Technology ID,Assignment Basis,Associated_Records,Dimension,Technology Label
+AA-005,Contextual,3,Application Area,Scientific Research
+AA-002,Explicit,1,Application Area,Combinatorial Optimisation
+AA-004,Explicit,1,Application Area,Cybersecurity
+AA-001,Explicit,1,Application Area,Drug Discovery
+AA-003,Contextual,1,Application Area,Materials and Molecular Simulation
+AA-006,Explicit,1,Application Area,Public Sector Solutions
+CP-006,Explicit,4,Computing Paradigm,Quantum-HPC Computing
+CP-003,Explicit,1,Computing Paradigm,Analog Quantum Computing
+CP-008,Explicit,1,Computing Paradigm,Classical Quantum Simulation
+CP-004,Explicit,1,Computing Paradigm,Continuous-Variable Quantum Computing
+CP-001,Contextual,1,Computing Paradigm,Gate-Based Quantum Computing
+CP-001,Explicit,1,Computing Paradigm,Gate-Based Quantum Computing
+CP-005,Explicit,1,Computing Paradigm,Hybrid Quantum-Classical Computing
+CP-002,Explicit,1,Computing Paradigm,Quantum Annealing
+CP-007,Explicit,1,Computing Paradigm,Quantum-AI Hybrid Computing
+PM-001,Explicit,7,Physical Modality,Superconducting
+PM-003,Explicit,4,Physical Modality,Neutral Atom
+PM-002,Explicit,3,Physical Modality,Photonic
+PM-005,Explicit,1,Physical Modality,Silicon Spin
+PM-004,Explicit,1,Physical Modality,Trapped Ion
+TC-001,Explicit,5,Technology Capability,Quantum Error Correction
+TC-002,Explicit,4,Technology Capability,Quantum Optimisation
+TC-008,Explicit,4,Technology Capability,Quantum-Classical Integration
+TC-003,Explicit,3,Technology Capability,Quantum Simulation
+TC-007,Explicit,2,Technology Capability,Fault-Tolerant Computing
+TC-004,Explicit,2,Technology Capability,Quantum Algorithms
+TC-013,Contextual,2,Technology Capability,Quantum Hardware Scaling
+TC-009,Contextual,1,Technology Capability,AI-Assisted Quantum Computing
+TC-009,Explicit,1,Technology Capability,AI-Assisted Quantum Computing
+TC-010,Explicit,1,Technology Capability,Cryptographic Key Management
+TC-012,Contextual,1,Technology Capability,Hardware and Systems Integration
+TC-012,Explicit,1,Technology Capability,Hardware and Systems Integration
+TC-004,Contextual,1,Technology Capability,Quantum Algorithms
+TC-014,Explicit,1,Technology Capability,Quantum Contextuality
+TC-005,Explicit,1,Technology Capability,Quantum Control
+TC-001,Contextual,1,Technology Capability,Quantum Error Correction
+TC-006,Explicit,1,Technology Capability,Quantum Hardware Benchmarking
+TC-013,Explicit,1,Technology Capability,Quantum Hardware Scaling
+TC-011,Explicit,1,Technology Capability,Quantum Interoperability
+TC-002,Contextual,1,Technology Capability,Quantum Optimisation
+TC-008,Contextual,1,Technology Capability,Quantum-Classical Integration
+TD-001,Explicit,18,Technology Domain,Quantum Computing
+TD-001,Contextual,4,Technology Domain,Quantum Computing
+TD-003,Explicit,4,Technology Domain,Quantum Networking
+TD-002,Explicit,4,Technology Domain,Quantum Software
+TD-007,Contextual,2,Technology Domain,Quantum Infrastructure
+TD-007,Explicit,2,Technology Domain,Quantum Infrastructure
+TD-004,Explicit,2,Technology Domain,Quantum Sensing
+TD-006,Explicit,1,Technology Domain,Post-Quantum Cryptography
+TD-005,Explicit,1,Technology Domain,Quantum Security
+TD-002,Contextual,1,Technology Domain,Quantum Software

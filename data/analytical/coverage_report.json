@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "news_records": 25,
+    "verification_records": 125,
+    "organization_links": 43,
+    "technology_links": 111,
+    "organization_technology_associations": 194
+  },
+  "coverage": {
+    "industry_categories": {
+      "available": true,
+      "records": 25
+    },
+    "organization_activity": {
+      "available": true,
+      "organizations": 39
+    },
+    "technology_intelligence": {
+      "available": true,
+      "technology_labels": 40
+    },
+    "geographical_intelligence": {
+      "available": true,
+      "source_countries": 10
+    },
+    "temporal_intelligence": {
+      "available": true,
+      "announcement_range": [
+        "2026-09-21",
+        "2026-11-24"
+      ],
+      "publication_range": [
+        "2026-11-03",
+        "2026-11-28"
+      ]
+    },
+    "funding_intelligence": {
+      "available": true,
+      "funding_records": 6,
+      "structured_amounts": false
+    },
+    "evidence_and_sensitivity": {
+      "available": true,
+      "unlocated_evidence": 0
+    }
+  },
+  "limitations": [
+    "Development Status is free-text and has 24 distinct values; no standardized status distribution is inferred.",
+    "Funding amounts are not structured fields; amount analysis is not reported.",
+    "The pilot dataset is not comprehensive global industry coverage.",
+    "Evidence location is not independent source verification.",
+    "Organization type is not available as validated reference data."
+  ]
+}

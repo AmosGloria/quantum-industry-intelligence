@@ -1,0 +1,40 @@
+Organisation ID,Associated_Records,Organisation Name,Technology_Associations,Unique_Technologies
+ORG-012,4,IBM,14,8
+ORG-001,2,AMD,9,7
+ORG-002,1,Aqarios GmbH,6,6
+ORG-004,1,BlueQubit,6,6
+ORG-008,1,Fermilab,6,6
+ORG-010,1,HAIQ Consortium,6,6
+ORG-013,1,IQM Quantum Computers,6,6
+ORG-017,1,Leiden University,6,6
+ORG-020,1,NVIDIA,6,6
+ORG-021,1,National Quantum Computing Center (NQCC),6,6
+ORG-024,1,Phasecraft,6,6
+ORG-005,1,Carahsoft Technology Corp,5,5
+ORG-006,1,D-Wave Quantum,5,5
+ORG-009,1,Google Quantum AI,5,5
+ORG-014,1,Infleqtion,5,5
+ORG-015,1,IonQ,5,5
+ORG-016,1,Lawrence Berkeley National Lab,5,5
+ORG-025,1,PsiQuantum,5,5
+ORG-026,1,Q-CTRL,5,5
+ORG-028,1,QuEra Computing,5,5
+ORG-030,1,Quantinuum,5,5
+ORG-032,1,Qubit Pharmaceuticals,5,5
+ORG-034,1,RIKEN,5,5
+ORG-035,1,Sorbonne Université,5,5
+ORG-039,1,memQ,5,5
+ORG-003,1,Atom Computing,4,4
+ORG-007,1,Diraq,4,4
+ORG-022,1,ParityQC,4,4
+ORG-023,1,Pasqal,4,4
+ORG-036,1,Thales Nederland,4,4
+ORG-011,1,Hermes-Epitek,3,3
+ORG-018,1,MEEZA,3,3
+ORG-019,1,Mekdam Holding Group,3,3
+ORG-027,1,Qluster,3,3
+ORG-029,1,Quandela,3,3
+ORG-031,1,Quantum XChange,3,3
+ORG-033,1,Quint Computing,3,3
+ORG-037,1,UK Government,3,3
+ORG-038,1,UK Research and Innovation (UKRI),3,3
