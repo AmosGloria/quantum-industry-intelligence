@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-industry-intelligence"
+version = "0.1.0"
+description = "Evidence-driven quantum industry intelligence analytics"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1",
+    "pandas>=2.0",
+    "streamlit>=1.40",
+]
+
+[project.scripts]
+qii-validate = "quantum_industry_intelligence.validation.pipeline:main"
+qii-organization-technology = "quantum_industry_intelligence.analytics.pipeline:main"
+qii-coverage = "quantum_industry_intelligence.analytics.coverage_pipeline:main"
+qii-pipeline = "quantum_industry_intelligence.pipelines.run_pipeline:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
