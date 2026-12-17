@@ -1,0 +1,90 @@
+{
+  "pipeline": "quantum-industry-intelligence",
+  "status": "success",
+  "generated_at": "2026-12-15T19:11:33.271479+00:00",
+  "input_files": {
+    "quantum_news_cleaned.xlsx": "ad9803c4c91ffd7f878d13c8a0197fc6989c40bb6ac56bf520dfe02f35ef5002",
+    "technology_taxonomy.csv": "1c14935691f97019bc3179bae243b2066f4f2df4df9e02bb45c3c7487a5b29aa",
+    "technology_mappings.csv": "aa0090a89499d65c42242ce7eb21b94303695c483ffa2ebf913caac072b81fb0",
+    "organizations.csv": "fbfcf2c23e45c38d2e96e0d9bff8a1e59c7f4bf387b2826c97844c9df6b2a424",
+    "record_organization_mappings.csv": "81c5e81643e2a6e53453f2ac35a6aad212de603fead2756019b1e347ca639f33"
+  },
+  "output_files": {
+    "associations.csv": "9353603836b3297790b1447fb1e4dfe8397c6f587237d7b0c8694b027dd374df",
+    "profiles.csv": "625ca6e4bce21da9fb514991795b289b22f1df8b713e44b69ff0532210063904",
+    "partnerships.csv": "d46445d6331f3ed2decacde8355b7fa4e8b4d188765cfbfc12a2e40cfd62e2b0",
+    "sensitivity.csv": "868a5862a687ece91071f6a7cbf8b6f44feef1db81a81fff2b152573119d46be",
+    "dimension_Technology Domain.csv": "4c96b5e88a8eb342b15afd3414929c32f44eb8b6653ae4c5a13cfa813f187892",
+    "dimension_Physical Modality.csv": "0b7bdacd862862bd5ce120b424d8bac688013753fd2c8f672e69bf655ce41f50",
+    "dimension_Technology Capability.csv": "fd1569154c5e9c1be1df09d7280ee7a137b68db36139d0646c56c015a75aece6",
+    "dimension_Application Area.csv": "e46a4dcf20f6e9714f99a45345dc7080735e8d676a4522ca1b96a49dc2db3d60",
+    "dimension_Computing Paradigm.csv": "16cccd7f059dfb8a81c9db3c601ca7a9625c8a48b415d83185607201e8e93b2f",
+    "news_records.csv": "966cf563caa32832e91ad0ed81b9a6227780a7d28976c03dc966b673755c8d86",
+    "industry_category_distribution.csv": "52a530461b96ac626bff40bece767a8fb537de51cdfe76978bf11a2807c6c404",
+    "organization_activity.csv": "55bf7f083d3adcba0ef334a0b9b20a20bd2e0aa271d2d6c6e60f678170ff9ed4",
+    "technology_distribution.csv": "c0856f666a13d46b4a2c24b1adb20a6e5b245d8ec9daafedf4f855a3b2c9eccc",
+    "category_technology_distribution.csv": "5fec8f7d1eff98303803e0c9fbd51ce26ae82f90ebae2bd2b6648b05091df700",
+    "geographical_distribution.csv": "bd8b74402e0415150b92d5dfc7ccc385601ccad1908123ec86f206fc31283cc7",
+    "announcement_temporal_distribution.csv": "574dfe61cc1a96141b96661c55f3f4c25c8df5475ac6243de435abaac03cafcc",
+    "publication_temporal_distribution.csv": "e54996e481aa3d1d14dd90dc2af4b513e5371ab8b365b0b7ce18fcf58882616c",
+    "funding_records.csv": "bb663ef632c190d1987bb2445d08c91c00e84a87ed716d12e2303955c4945cf1",
+    "funding_summary.csv": "d921e1d060e1a0c0f1e8d41991d3eb34903aa5febffc3e5d856b7bfcdb233449",
+    "funding_organizations.csv": "be7f896fe9a64346af9be5380cbbb1c7018989bcec480eb2f1b1c3894bb6e897",
+    "evidence_and_sensitivity.csv": "cdc42347333fd1bcf26b3d2ef336dc1fc00cc73d16620685408304f32ac7d1c1",
+    "coverage_report.json": "c76ae9c79c7480218e8196a110422b982784d3ea77cc187917c021c781b5494e"
+  },
+  "metrics": {
+    "news_records": 25,
+    "verification_records": 125,
+    "organization_entities": 39,
+    "record_organization_relationships": 43,
+    "technology_assignments": 111,
+    "organization_technology_associations": 194,
+    "funding_records": 6
+  },
+  "coverage": {
+    "industry_categories": {
+      "available": true,
+      "records": 25
+    },
+    "organization_activity": {
+      "available": true,
+      "organizations": 39
+    },
+    "technology_intelligence": {
+      "available": true,
+      "technology_labels": 40
+    },
+    "geographical_intelligence": {
+      "available": true,
+      "source_countries": 10
+    },
+    "temporal_intelligence": {
+      "available": true,
+      "announcement_range": [
+        "2026-09-21",
+        "2026-11-24"
+      ],
+      "publication_range": [
+        "2026-11-03",
+        "2026-11-28"
+      ]
+    },
+    "funding_intelligence": {
+      "available": true,
+      "funding_records": 6,
+      "structured_amounts": false
+    },
+    "evidence_and_sensitivity": {
+      "available": true,
+      "unlocated_evidence": 0
+    }
+  },
+  "limitations": [
+    "Development Status is free-text and has 24 distinct values; no standardized status distribution is inferred.",
+    "Funding amounts are not structured fields; amount analysis is not reported.",
+    "The pilot dataset is not comprehensive global industry coverage.",
+    "Evidence location is not independent source verification.",
+    "Organization type is not available as validated reference data."
+  ]
+}
