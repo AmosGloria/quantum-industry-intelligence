@@ -1,15 +1,19 @@
 
-import pandas as pd
 from pathlib import Path
 
-# CONFIGURATION
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-DATA_PATH = (
-    BASE_DIR / "data" / "raw"
-    / "quantum_industry_intelligence_dataset.xlsx"
+from quantum_industry_intelligence.config import PROJECT_PATHS
+from quantum_industry_intelligence.data_access import (
+    load_workbook,
+    require_file,
 )
+from quantum_industry_intelligence.schemas import (
+    validate_columns as validate_data_columns,
+)
+from quantum_industry_intelligence.schemas import (
+    validate_worksheets as validate_required_worksheets,
+)
+
+DATA_PATH = PROJECT_PATHS.raw_news_workbook
 
 REQUIRED_SHEETS = [
     "News_Dataset",
@@ -69,10 +73,7 @@ REQUIRED_COLUMNS = {
 def validate_source_file(file_path):
     """Confirm that the source dataset exists."""
 
-    if not file_path.is_file():
-        raise FileNotFoundError(
-            f"Dataset not found: {file_path}"
-        )
+    require_file(file_path)
 
     print("Dataset located successfully.")
 
@@ -81,15 +82,7 @@ def validate_source_file(file_path):
 def validate_worksheets(available_sheets, required_sheets):
     """Confirm that all required worksheets exist."""
 
-    missing_sheets = [
-        sheet for sheet in required_sheets
-        if sheet not in available_sheets
-    ]
-
-    if missing_sheets:
-        raise ValueError(
-            f"Missing required worksheets: {missing_sheets}"
-        )
+    validate_required_worksheets(available_sheets, required_sheets)
 
     print("\nWorksheet validation passed.")
 
@@ -100,44 +93,15 @@ def validate_columns(data_sets, required_columns):
 
     print("\nColumn schema validation:")
 
-    for sheet, df in data_sets.items():
+    warnings = validate_data_columns(
+        data_sets,
+        required_columns,
+    )
 
-        expected_columns = required_columns[sheet]
+    for warning in warnings:
+        print(f"Warning - {warning}")
 
-        actual_columns = df.columns.tolist()
-
-        duplicate_columns = df.columns[
-            df.columns.duplicated()
-        ].tolist()
-
-        if duplicate_columns:
-            raise ValueError(
-                f"{sheet}: Duplicate columns: "
-                f"{duplicate_columns}"
-            )
-
-        missing_columns = [
-            column for column in expected_columns
-            if column not in actual_columns
-        ]
-
-        unexpected_columns = [
-            column for column in actual_columns
-            if column not in expected_columns
-        ]
-
-        if missing_columns:
-            raise ValueError(
-                f"{sheet}: Missing columns: "
-                f"{missing_columns}"
-            )
-
-        if unexpected_columns:
-            print(
-                f"Warning - {sheet}: "
-                f"Unexpected columns: {unexpected_columns}"
-            )
-
+    for sheet in data_sets:
         print(f"{sheet}: Required columns validated.")
 
     print("\nColumn schema validation completed.")
@@ -151,32 +115,20 @@ def extract_datasets(file_path=DATA_PATH):
 
     validate_source_file(file_path)
 
-    data_sets = {}
+    data_sets = load_workbook(
+        file_path,
+        REQUIRED_SHEETS,
+    )
 
-    with pd.ExcelFile(file_path) as workbook:
+    print("\nAvailable worksheets:")
 
-        available_sheets = workbook.sheet_names
+    for sheet in REQUIRED_SHEETS:
+        print(repr(sheet))
 
-        print("\nAvailable worksheets:")
-
-        for sheet in available_sheets:
-            print(repr(sheet))
-
-        validate_worksheets(
-            available_sheets,
-            REQUIRED_SHEETS
-        )
-
-        for sheet in REQUIRED_SHEETS:
-
-            df = pd.read_excel(
-                workbook,
-                sheet_name=sheet
-            )
-
-            df.columns = df.columns.str.strip()
-
-            data_sets[sheet] = df
+    validate_worksheets(
+        data_sets,
+        REQUIRED_SHEETS,
+    )
 
     print("\nDataset extraction completed.")
 
@@ -215,10 +167,11 @@ def display_dataset_metadata(data_sets):
         ):
             print(f"  {index}. {column!r}")
 
-# MAIN EXECUTION
-
-if __name__ == "__main__":
-
+def main() -> None:
     data_sets = extract_datasets()
 
     display_dataset_metadata(data_sets)
+
+
+if __name__ == "__main__":
+    main()

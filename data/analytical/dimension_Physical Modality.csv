@@ -1,0 +1,28 @@
+Organisation ID,Organisation Name,Technology Label,Associated_Records,Associations
+ORG-012,IBM,Superconducting,3,3
+ORG-003,Atom Computing,Neutral Atom,1,1
+ORG-014,Infleqtion,Neutral Atom,1,1
+ORG-016,Lawrence Berkeley National Lab,Neutral Atom,1,1
+ORG-022,ParityQC,Neutral Atom,1,1
+ORG-023,Pasqal,Neutral Atom,1,1
+ORG-028,QuEra Computing,Neutral Atom,1,1
+ORG-036,Thales Nederland,Neutral Atom,1,1
+ORG-039,memQ,Neutral Atom,1,1
+ORG-001,AMD,Photonic,1,1
+ORG-011,Hermes-Epitek,Photonic,1,1
+ORG-018,MEEZA,Photonic,1,1
+ORG-019,Mekdam Holding Group,Photonic,1,1
+ORG-025,PsiQuantum,Photonic,1,1
+ORG-027,Qluster,Photonic,1,1
+ORG-029,Quandela,Photonic,1,1
+ORG-007,Diraq,Silicon Spin,1,1
+ORG-008,Fermilab,Superconducting,1,1
+ORG-009,Google Quantum AI,Superconducting,1,1
+ORG-013,IQM Quantum Computers,Superconducting,1,1
+ORG-020,NVIDIA,Superconducting,1,1
+ORG-026,Q-CTRL,Superconducting,1,1
+ORG-032,Qubit Pharmaceuticals,Superconducting,1,1
+ORG-033,Quint Computing,Superconducting,1,1
+ORG-035,Sorbonne Université,Superconducting,1,1
+ORG-030,Quantinuum,Trapped Ion,1,1
+ORG-034,RIKEN,Trapped Ion,1,1

@@ -1,0 +1,18 @@
+Organisation ID,Organisation Name,Technology Label,Associated_Records,Associations
+ORG-001,AMD,Quantum-HPC Computing,2,2
+ORG-012,IBM,Quantum-HPC Computing,2,2
+ORG-016,Lawrence Berkeley National Lab,Analog Quantum Computing,1,1
+ORG-028,QuEra Computing,Analog Quantum Computing,1,1
+ORG-004,BlueQubit,Classical Quantum Simulation,1,1
+ORG-027,Qluster,Continuous-Variable Quantum Computing,1,1
+ORG-002,Aqarios GmbH,Gate-Based Quantum Computing,1,1
+ORG-010,HAIQ Consortium,Gate-Based Quantum Computing,1,1
+ORG-017,Leiden University,Gate-Based Quantum Computing,1,1
+ORG-006,D-Wave Quantum,Hybrid Quantum-Classical Computing,1,1
+ORG-006,D-Wave Quantum,Quantum Annealing,1,1
+ORG-030,Quantinuum,Quantum-AI Hybrid Computing,1,1
+ORG-034,RIKEN,Quantum-AI Hybrid Computing,1,1
+ORG-008,Fermilab,Quantum-HPC Computing,1,1
+ORG-013,IQM Quantum Computers,Quantum-HPC Computing,1,1
+ORG-020,NVIDIA,Quantum-HPC Computing,1,1
+ORG-025,PsiQuantum,Quantum-HPC Computing,1,1

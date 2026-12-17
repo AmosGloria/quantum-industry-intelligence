@@ -1,751 +1,598 @@
-import pandas as pd
-from pathlib import Path
-from openpyxl import load_workbook
-from datetime import date
+def main() -> None:
+    import pandas as pd
+    from openpyxl import load_workbook
+    from datetime import date
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "data" / "raw"
+    from quantum_industry_intelligence.config import PROJECT_PATHS
 
-RAW_FILE = RAW_DIR / "quantum_industry_intelligence_dataset.xlsx"
+    RAW_FILE = PROJECT_PATHS.raw_news_workbook
+    CLEANED_FILE = PROJECT_PATHS.cleaned_news_workbook
+    workbook = load_workbook(RAW_FILE)
 
-PROCESSED_DIR = BASE_DIR / "data" / "processed"
-CLEANED_FILE = PROCESSED_DIR / "quantum_news_cleaned.xlsx"
-workbook = load_workbook(RAW_FILE)
+    news_sheet = workbook["News_Dataset"]
+    verification_sheet = workbook["Verification_Log"]
+    category_sheet = workbook["Category_Guide"]
+    audit_sheet = workbook["Data_Quality_Audit"]
 
-news_sheet = workbook["News_Dataset"]
-verification_sheet = workbook["Verification_Log"]
-category_sheet = workbook["Category_Guide"]
-audit_sheet = workbook["Data_Quality_Audit"]
+    print("Available worksheets:", workbook.sheetnames)
 
-print("Available worksheets:", workbook.sheetnames)
+    for sheet in workbook.worksheets:
+         print(f"{sheet.title}: {sheet.max_row} rows, {sheet.max_column} columns")
 
-for sheet in workbook.worksheets:
-     print(f"{sheet.title}: {sheet.max_row} rows, {sheet.max_column} columns")
-     
-for cell in sheet[1]:
-    if cell.value is not None:
-        print(f"{cell.column_letter}:{cell.value}")
-        
-next_audit_row = 2
+    for cell in sheet[1]:
+        if cell.value is not None:
+            print(f"{cell.column_letter}:{cell.value}")
 
-for row in audit_sheet.iter_rows(min_row=2, max_col=9):
-    if any(cell.value is not None for cell in row):
-        next_audit_row = row[0].row + 1
+    next_audit_row = 2
 
-print("Next available audit row:", next_audit_row)
+    for row in audit_sheet.iter_rows(min_row=2, max_col=9):
+        if any(cell.value is not None for cell in row):
+            next_audit_row = row[0].row + 1
 
-def log_audit(
-    quality_dimension,
-    audit_check,
-    expected_result,
-    actual_result,
-    audit_status,
-    issues_identified,
-    corrective_action
-):
-    global next_audit_row
+    print("Next available audit row:", next_audit_row)
 
-    audit_id = f"AUD-{next_audit_row - 1:03d}"
-
-    audit_values = [
-        audit_id,
+    def log_audit(
         quality_dimension,
         audit_check,
         expected_result,
         actual_result,
         audit_status,
         issues_identified,
-        corrective_action,
-        date.today()
-    ]
-
-    for column, value in enumerate(audit_values, start=1):
-        audit_sheet.cell(
-            row=next_audit_row,
-            column=column,
-            value=value
-        )
-
-    next_audit_row += 1
-    
-log_audit(
-    quality_dimension="Structural Validity",
-    audit_check="Required worksheets availability",
-    expected_result="All four required worksheets present",
-    actual_result="All four required worksheets present",
-    audit_status="PASS",
-    issues_identified="None",
-    corrective_action="None required"
-)    
-    
-print("\n=== First Audit Entry ===")
-
-for cell in audit_sheet[2][:9]:
-        print(cell.value)
-
-print("Next available audit row:", next_audit_row)
-
-headers = {}
-
-for cell in verification_sheet[1]:
-    if cell.value is not None:
-        headers[cell.value] = cell.column
-
-claim_id_column = headers["Claim ID"]
-
-print("\nClaim ID column:", claim_id_column)
-
-target_cell = verification_sheet.cell(
-    row=21,
-    column=claim_id_column
-)
-
-old_claim_id = target_cell.value
-
-print("Original Claim ID:", old_claim_id)
-
-new_claim_id = "QNT-003-C05"
-
-claim_ids = [
-    verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
-    for row in range(2, verification_sheet.max_row + 1)
-]
-
-if (
-    old_claim_id == "QNT-004-C05"
-    and claim_ids.count(old_claim_id) == 2
-    and new_claim_id not in claim_ids
-):
-    target_cell.value = new_claim_id
-
-    print("Claim ID successfully corrected.")
-    print("Corrected Claim ID:", target_cell.value)
-
-else:
-    raise ValueError("Claim ID correction conditions not met.")
-
-log_audit(
-    quality_dimension="Uniqueness",
-    audit_check="Duplicate Claim ID correction",
-    expected_result="Unique Claim IDs",
-    actual_result="Duplicate Claim ID corrected",
-    audit_status="PASS",
-    issues_identified=(
-        "QNT-004-C05 duplicated in Excel rows 20 and 21"
-    ),
-    corrective_action=(
-        "Reassigned row 21 to QNT-003-C05 "
-        "following source verification"
-    )
-)
-
-print("\n=== Second Audit Entry ===")
-
-for cell in audit_sheet[3][:9]:
-    print(cell.value)
-
-print("Next available audit row:", next_audit_row)
-
-record_id_column = headers["Record ID"]
-
-print("\nRecord ID column:", record_id_column)
-
-record_id_cell = verification_sheet.cell(
-    row=21,
-    column=record_id_column
-)
-
-old_record_id = record_id_cell.value
-
-print("Original Record ID:", old_record_id)
-
-expected_record_id = target_cell.value.rsplit("-", 1)[0]
-
-print("Expected Record ID:", expected_record_id)
-
-news_headers = {}
-
-for cell in news_sheet[1]:
-    if cell.value is not None:
-        news_headers[cell.value] = cell.column
-
-news_record_id_column = news_headers["Record ID"]
-
-valid_record_ids = set()
-
-for row in range(2, news_sheet.max_row + 1):
-    record_id = news_sheet.cell(
-        row=row,
-        column=news_record_id_column
-    ).value
-
-    if record_id is not None:
-        valid_record_ids.add(record_id)
-
-print("Total valid Record IDs:", len(valid_record_ids))
-
-if (
-    old_record_id is None
-    and expected_record_id in valid_record_ids
-):
-    record_id_cell.value = expected_record_id
-
-    print("Missing Record ID successfully reconstructed.")
-    print("Corrected Record ID:", record_id_cell.value)
-
-else:
-    raise ValueError("Record ID reconstruction conditions not met.")
-
-log_audit(
-    quality_dimension="Completeness",
-    audit_check="Missing Record ID reconstruction - Row 21",
-    expected_result="Valid Record ID associated with Claim ID",
-    actual_result="QNT-003 assigned to QNT-003-C05",
-    audit_status="PASS",
-    issues_identified="Missing Record ID in Excel row 21",
-    corrective_action=(
-        "Reconstructed Record ID from corrected Claim ID "
-        "and verified against News_Dataset"
-    )
-)
-
-print("\n=== Third Audit Entry ===")
-
-for cell in audit_sheet[3 + 1][:9]:
-    print(cell.value)
-
-print("Next available audit row:", next_audit_row)
-
-incorrect_id = "ANT-004"
-correct_id = "QNT-004"
-
-typo_rows = []
-
-for row in range(2, verification_sheet.max_row + 1):
-    record_id = verification_sheet.cell(
-        row=row,
-        column=record_id_column
-    ).value
-
-    if record_id == incorrect_id:
-        typo_rows.append(row)
-
-print("\nRows containing incorrect Record ID:", typo_rows)
-
-if len(typo_rows) != 1:
-    raise ValueError("Unexpected number of ANT-004 occurrences.")
-
-for row in typo_rows:
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
-
-    derived_record_id = claim_id.rsplit("-", 1)[0]
-
-    if (
-        derived_record_id == correct_id
-        and correct_id in valid_record_ids
+        corrective_action
     ):
+        global next_audit_row
+
+        audit_id = f"AUD-{next_audit_row - 1:03d}"
+
+        audit_values = [
+            audit_id,
+            quality_dimension,
+            audit_check,
+            expected_result,
+            actual_result,
+            audit_status,
+            issues_identified,
+            corrective_action,
+            date.today()
+        ]
+
+        for column, value in enumerate(audit_values, start=1):
+            audit_sheet.cell(
+                row=next_audit_row,
+                column=column,
+                value=value
+            )
+
+        next_audit_row += 1
+
+    log_audit(
+        quality_dimension="Structural Validity",
+        audit_check="Required worksheets availability",
+        expected_result="All four required worksheets present",
+        actual_result="All four required worksheets present",
+        audit_status="PASS",
+        issues_identified="None",
+        corrective_action="None required"
+    )
+
+    print("\n=== First Audit Entry ===")
+
+    for cell in audit_sheet[2][:9]:
+            print(cell.value)
+
+    print("Next available audit row:", next_audit_row)
+
+    headers = {}
+
+    for cell in verification_sheet[1]:
+        if cell.value is not None:
+            headers[cell.value] = cell.column
+
+    claim_id_column = headers["Claim ID"]
+
+    print("\nClaim ID column:", claim_id_column)
+
+    target_cell = verification_sheet.cell(
+        row=21,
+        column=claim_id_column
+    )
+
+    old_claim_id = target_cell.value
+
+    print("Original Claim ID:", old_claim_id)
+
+    new_claim_id = "QNT-003-C05"
+
+    claim_ids = [
         verification_sheet.cell(
             row=row,
-            column=record_id_column
-        ).value = correct_id
+            column=claim_id_column
+        ).value
+        for row in range(2, verification_sheet.max_row + 1)
+    ]
 
-        print(f"Row {row}: {incorrect_id} corrected to {correct_id}")
+    if (
+        old_claim_id == "QNT-004-C05"
+        and claim_ids.count(old_claim_id) == 2
+        and new_claim_id not in claim_ids
+    ):
+        target_cell.value = new_claim_id
+
+        print("Claim ID successfully corrected.")
+        print("Corrected Claim ID:", target_cell.value)
 
     else:
-        raise ValueError("Record ID correction conditions not met.")
-    
-log_audit(
-    quality_dimension="Validity and Consistency",
-    audit_check="Invalid Record ID correction",
-    expected_result="Record ID matches an existing news record",
-    actual_result="ANT-004 corrected to QNT-004",
-    audit_status="PASS",
-    issues_identified=f"Invalid Record ID ANT-004 in rows {typo_rows}",
-    corrective_action=(
-        "Corrected typographical error and verified "
-        "against Claim ID and News_Dataset"
+        raise ValueError("Claim ID correction conditions not met.")
+
+    log_audit(
+        quality_dimension="Uniqueness",
+        audit_check="Duplicate Claim ID correction",
+        expected_result="Unique Claim IDs",
+        actual_result="Duplicate Claim ID corrected",
+        audit_status="PASS",
+        issues_identified=(
+            "QNT-004-C05 duplicated in Excel rows 20 and 21"
+        ),
+        corrective_action=(
+            "Reassigned row 21 to QNT-003-C05 "
+            "following source verification"
+        )
     )
-)
 
-print("\n=== Fourth Audit Entry ===")
+    print("\n=== Second Audit Entry ===")
 
-for cell in audit_sheet[5][:9]:
-    print(cell.value)
+    for cell in audit_sheet[3][:9]:
+        print(cell.value)
 
-print("Next available audit row:", next_audit_row)
+    print("Next available audit row:", next_audit_row)
 
-reconstructed_rows = []
-unresolved_rows = []
+    record_id_column = headers["Record ID"]
 
-for row in range(2, verification_sheet.max_row + 1):
+    print("\nRecord ID column:", record_id_column)
 
-    record_cell = verification_sheet.cell(
-        row=row,
+    record_id_cell = verification_sheet.cell(
+        row=21,
         column=record_id_column
     )
 
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
+    old_record_id = record_id_cell.value
 
-    if claim_id is None:
-        continue
+    print("Original Record ID:", old_record_id)
 
-    if record_cell.value is None:
+    expected_record_id = target_cell.value.rsplit("-", 1)[0]
+
+    print("Expected Record ID:", expected_record_id)
+
+    news_headers = {}
+
+    for cell in news_sheet[1]:
+        if cell.value is not None:
+            news_headers[cell.value] = cell.column
+
+    news_record_id_column = news_headers["Record ID"]
+
+    valid_record_ids = set()
+
+    for row in range(2, news_sheet.max_row + 1):
+        record_id = news_sheet.cell(
+            row=row,
+            column=news_record_id_column
+        ).value
+
+        if record_id is not None:
+            valid_record_ids.add(record_id)
+
+    print("Total valid Record IDs:", len(valid_record_ids))
+
+    if (
+        old_record_id is None
+        and expected_record_id in valid_record_ids
+    ):
+        record_id_cell.value = expected_record_id
+
+        print("Missing Record ID successfully reconstructed.")
+        print("Corrected Record ID:", record_id_cell.value)
+
+    else:
+        raise ValueError("Record ID reconstruction conditions not met.")
+
+    log_audit(
+        quality_dimension="Completeness",
+        audit_check="Missing Record ID reconstruction - Row 21",
+        expected_result="Valid Record ID associated with Claim ID",
+        actual_result="QNT-003 assigned to QNT-003-C05",
+        audit_status="PASS",
+        issues_identified="Missing Record ID in Excel row 21",
+        corrective_action=(
+            "Reconstructed Record ID from corrected Claim ID "
+            "and verified against News_Dataset"
+        )
+    )
+
+    print("\n=== Third Audit Entry ===")
+
+    for cell in audit_sheet[3 + 1][:9]:
+        print(cell.value)
+
+    print("Next available audit row:", next_audit_row)
+
+    incorrect_id = "ANT-004"
+    correct_id = "QNT-004"
+
+    typo_rows = []
+
+    for row in range(2, verification_sheet.max_row + 1):
+        record_id = verification_sheet.cell(
+            row=row,
+            column=record_id_column
+        ).value
+
+        if record_id == incorrect_id:
+            typo_rows.append(row)
+
+    print("\nRows containing incorrect Record ID:", typo_rows)
+
+    if len(typo_rows) != 1:
+        raise ValueError("Unexpected number of ANT-004 occurrences.")
+
+    for row in typo_rows:
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
+        ).value
 
         derived_record_id = claim_id.rsplit("-", 1)[0]
 
-        if derived_record_id in valid_record_ids:
+        if (
+            derived_record_id == correct_id
+            and correct_id in valid_record_ids
+        ):
+            verification_sheet.cell(
+                row=row,
+                column=record_id_column
+            ).value = correct_id
 
-            record_cell.value = derived_record_id
-            reconstructed_rows.append(row)
+            print(f"Row {row}: {incorrect_id} corrected to {correct_id}")
 
         else:
-            unresolved_rows.append(row)
-            
-            print("\n=== Bulk Record ID Reconstruction ===")
+            raise ValueError("Record ID correction conditions not met.")
 
-print("Successfully reconstructed:", len(reconstructed_rows))
-print("Unresolved Record IDs:", len(unresolved_rows))
-print("Corrected Excel rows:", reconstructed_rows)
-print("Unresolved Excel rows:", unresolved_rows)
-
-log_audit(
-    quality_dimension="Completeness",
-    audit_check="Bulk missing Record ID reconstruction",
-    expected_result="All missing Record IDs reconstructed",
-    actual_result=(
-        f"{len(reconstructed_rows)} reconstructed; "
-        f"{len(unresolved_rows)} unresolved"
-    ),
-    audit_status="PASS" if not unresolved_rows else "FAIL",
-    issues_identified=(
-        f"{len(reconstructed_rows) + len(unresolved_rows)} "
-        "missing Record IDs in populated claim rows"
-    ),
-    corrective_action=(
-        "Derived Record IDs from Claim IDs and verified "
-        f"against News_Dataset. Corrected rows: {reconstructed_rows}"
-    )
-)
-
-print("\n=== Fifth Audit Entry ===")
-
-for cell in audit_sheet[6][:9]:
-    print(cell.value)
-
-print("Next available audit row:", next_audit_row)
-
-missing_record_rows = []
-invalid_record_rows = []
-mismatched_rows = []
-duplicate_claim_ids = []
-
-seen_claim_ids = set()
-
-total_claims = 0
-
-for row in range(2, verification_sheet.max_row + 1):
-
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
-
-    record_id = verification_sheet.cell(
-        row=row,
-        column=record_id_column
-    ).value
-
-    if claim_id is None:
-        continue
-
-    total_claims += 1
-
-    # Check Claim ID uniqueness
-    if claim_id in seen_claim_ids:
-        duplicate_claim_ids.append(claim_id)
-    else:
-        seen_claim_ids.add(claim_id)
-
-    # Check Record ID completeness
-    if record_id is None:
-        missing_record_rows.append(row)
-        continue
-
-    # Check Record ID validity
-    if record_id not in valid_record_ids:
-        invalid_record_rows.append(row)
-
-    # Check consistency between Claim ID and Record ID
-    derived_record_id = claim_id.rsplit("-", 1)[0]
-
-    if record_id != derived_record_id:
-        mismatched_rows.append(row)
-        
-print("\n=== Referential Integrity Validation ===")
-
-print("Total claims inspected:", total_claims)
-print("Unique Claim IDs:", len(seen_claim_ids))
-print("Missing Record IDs:", len(missing_record_rows))
-print("Invalid Record IDs:", len(invalid_record_rows))
-print("Mismatched Record IDs:", len(mismatched_rows))
-print("Duplicate Claim IDs:", len(duplicate_claim_ids))
-
-if (
-    total_claims == 125
-    and not missing_record_rows
-    and not invalid_record_rows
-    and not mismatched_rows
-    and not duplicate_claim_ids
-):
-    integrity_status = "PASS"
-
-else:
-    integrity_status = "FAIL"
-
-print("Overall integrity status:", integrity_status)
-
-log_audit(
-    quality_dimension="Referential Integrity",
-    audit_check="Post-cleaning identifier validation",
-    expected_result="125 unique and correctly linked claims",
-    actual_result=(
-        f"Claims: {total_claims}; "
-        f"Unique: {len(seen_claim_ids)}; "
-        f"Missing: {len(missing_record_rows)}; "
-        f"Invalid: {len(invalid_record_rows)}; "
-        f"Mismatched: {len(mismatched_rows)}; "
-        f"Duplicates: {len(duplicate_claim_ids)}"
-    ),
-    audit_status=integrity_status,
-    issues_identified=(
-        "None" if integrity_status == "PASS"
-        else (
-            f"Missing rows: {missing_record_rows}; "
-            f"Invalid rows: {invalid_record_rows}; "
-            f"Mismatched rows: {mismatched_rows}; "
-            f"Duplicate IDs: {duplicate_claim_ids}"
+    log_audit(
+        quality_dimension="Validity and Consistency",
+        audit_check="Invalid Record ID correction",
+        expected_result="Record ID matches an existing news record",
+        actual_result="ANT-004 corrected to QNT-004",
+        audit_status="PASS",
+        issues_identified=f"Invalid Record ID ANT-004 in rows {typo_rows}",
+        corrective_action=(
+            "Corrected typographical error and verified "
+            "against Claim ID and News_Dataset"
         )
-    ),
-    corrective_action=(
-        "None required" if integrity_status == "PASS"
-        else "Investigate remaining identifier issues"
-    )
-)
-
-data_sheets = [
-    news_sheet,
-    verification_sheet,
-    category_sheet
-]
-
-def get_hyperlinks():
-    hyperlinks = {}
-
-    for sheet in data_sheets:
-        for row in sheet.iter_rows():
-            for cell in row:
-                if cell.hyperlink is not None:
-                    hyperlinks[(sheet.title, cell.coordinate)] = (
-                        cell.hyperlink.target,
-                        cell.hyperlink.location
-                    )
-
-    return hyperlinks
-
-
-hyperlinks_before = get_hyperlinks()
-
-print("\nHyperlinks before cleaning:", len(hyperlinks_before))
-
-whitespace_changes = []
-skipped_cells = []
-
-for sheet in data_sheets:
-
-    for row in sheet.iter_rows(min_row=2):
-
-        for cell in row:
-
-            if isinstance(cell.value, str) and cell.data_type != "f":
-
-                original_value = cell.value
-                cleaned_value = original_value.strip()
-
-                if original_value != cleaned_value:
-
-                    if not cleaned_value and cell.hyperlink is not None:
-                        skipped_cells.append(
-                            (sheet.title, cell.coordinate)
-                        )
-                        continue
-
-                    cell.value = cleaned_value if cleaned_value else None
-
-                    whitespace_changes.append(
-                        (sheet.title, cell.coordinate)
-                    )
-                    
-hyperlinks_after = get_hyperlinks()
-
-hyperlinks_preserved = hyperlinks_before == hyperlinks_after
-
-print("\n=== Whitespace Cleaning Results ===")
-
-print("Whitespace issues corrected:", len(whitespace_changes))
-print("Corrected cells:", whitespace_changes)
-print("Skipped cells:", skipped_cells)
-
-print("Hyperlinks before:", len(hyperlinks_before))
-print("Hyperlinks after:", len(hyperlinks_after))
-print("Hyperlinks preserved:", hyperlinks_preserved)
-
-remaining_whitespace = []
-
-for sheet in data_sheets:
-
-    for row in sheet.iter_rows(min_row=2):
-
-        for cell in row:
-
-            if isinstance(cell.value, str) and cell.data_type != "f":
-
-                if cell.value != cell.value.strip():
-
-                    remaining_whitespace.append(
-                        (sheet.title, cell.coordinate)
-                    )
-
-print("\n=== Whitespace Validation ===")
-
-print("Remaining whitespace issues:", len(remaining_whitespace))
-print("Affected cells:", remaining_whitespace)
-
-if not remaining_whitespace and hyperlinks_preserved:
-    whitespace_status = "PASS"
-else:
-    whitespace_status = "FAIL"
-
-print("Whitespace cleaning status:", whitespace_status)
-
-log_audit(
-    quality_dimension="Consistency",
-    audit_check="Surrounding whitespace removal",
-    expected_result=(
-        "No surrounding whitespace and all hyperlinks preserved"
-    ),
-    actual_result=(
-        f"{len(whitespace_changes)} cells corrected; "
-        f"{len(remaining_whitespace)} remaining issues; "
-        f"{len(hyperlinks_after)} hyperlinks retained"
-    ),
-    audit_status=whitespace_status,
-    issues_identified=(
-        f"{len(whitespace_changes) + len(remaining_whitespace)} "
-        "cells containing surrounding whitespace"
-    ),
-    corrective_action=(
-        "Removed surrounding whitespace using strip(). "
-        f"Corrected cells: {whitespace_changes}. "
-        f"Hyperlinks preserved: {hyperlinks_preserved}"
-    )
-)
-
-print("\n=== Seventh Audit Entry ===")
-
-for cell in audit_sheet[8][:9]:
-    print(cell.value)
-
-print("Next available audit row:", next_audit_row)
-
-publication_date_column = news_headers["Publication Date"]
-
-missing_date_rows = []
-
-for row in range(2, news_sheet.max_row + 1):
-
-    record_id = news_sheet.cell(
-        row=row,
-        column=news_record_id_column
-    ).value
-
-    publication_date = news_sheet.cell(
-        row=row,
-        column=publication_date_column
-    ).value
-
-    if record_id is None:
-        continue
-
-    if publication_date is None:
-        missing_date_rows.append(row)
-
-print("\n=== Missing Publication Date Investigation ===")
-
-print("Missing publication dates:", len(missing_date_rows))
-print("Affected Excel rows:", missing_date_rows)
-
-for row in missing_date_rows:
-
-    print(f"\nExcel row: {row}")
-
-    for cell in news_sheet[row]:
-
-        if cell.value is not None:
-
-            header = news_sheet.cell(
-                row=1,
-                column=cell.column
-            ).value
-
-            print(f"{header}: {cell.value}")
-
-            if cell.hyperlink is not None:
-                print(f"Source URL: {cell.hyperlink.target}")
-                
-verified_publication_date = date(2026, 11, 16)
-
-if len(missing_date_rows) != 1:
-    raise ValueError("Unexpected number of missing publication dates.")
-
-for row in missing_date_rows:
-
-    record_id = news_sheet.cell(
-        row=row,
-        column=news_record_id_column
-    ).value
-
-    publication_date_cell = news_sheet.cell(
-        row=row,
-        column=publication_date_column
     )
 
-    if record_id == "QNT-017" and publication_date_cell.value is None:
+    print("\n=== Fourth Audit Entry ===")
 
-        publication_date_cell.value = verified_publication_date
+    for cell in audit_sheet[5][:9]:
+        print(cell.value)
 
-        print(f"Publication date corrected for {record_id}")
-        print("Verified publication date:", publication_date_cell.value)
+    print("Next available audit row:", next_audit_row)
 
-    else:
-        raise ValueError("Publication date correction conditions not met.")
-    
-log_audit(
-    quality_dimension="Completeness and Accuracy",
-    audit_check="Missing publication date resolution",
-    expected_result="Publication date verified against original source",
-    actual_result="QNT-017 publication date set to 2026-11-16",
-    audit_status="PASS",
-    issues_identified="Missing publication date for QNT-017 in row 18",
-    corrective_action=(
-        "Verified publication date against IBM Newsroom "
-        "and Quantum Computing Report. "
-        "Primary evidence: "
-        "https://newsroom.ibm.com/blog-pelagos-accelerates-quantum-error-correction-decoding-at-scale"
-    )
-)
+    reconstructed_rows = []
+    unresolved_rows = []
 
-print("\n=== Eighth Audit Entry ===")
+    for row in range(2, verification_sheet.max_row + 1):
 
-for cell in audit_sheet[9][:9]:
-    print(cell.value)
-
-print("Next available audit row:", next_audit_row)     
-
-assessment_column = headers["Assessment"]
-
-missing_assessment_rows = []
-
-for row in range(2, verification_sheet.max_row + 1):
-
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
-
-    assessment = verification_sheet.cell(
-        row=row,
-        column=assessment_column
-    ).value
-
-    if claim_id is None:
-        continue
-
-    if assessment is None:
-        missing_assessment_rows.append(row)
-
-print("\n=== Missing Assessment Investigation ===")
-
-print("Missing assessments:", len(missing_assessment_rows))
-print("Affected Excel rows:", missing_assessment_rows)
-
-assessment_counts = {}
-
-for row in range(2, verification_sheet.max_row + 1):
-
-    assessment = verification_sheet.cell(
-        row=row,
-        column=assessment_column
-    ).value
-
-    if assessment is not None:
-
-        assessment_counts[assessment] = (
-            assessment_counts.get(assessment, 0) + 1
-        )
-
-print("\n=== Existing Assessment Categories ===")
-
-for assessment, count in assessment_counts.items():
-
-    print(f"{assessment}: {count}")
-    
-print("\n=== Claims with Missing Assessments ===")
-
-for row in missing_assessment_rows:
-
-    print(f"\nExcel row: {row}")
-
-    for header, column in headers.items():
-
-        value = verification_sheet.cell(
+        record_cell = verification_sheet.cell(
             row=row,
-            column=column
+            column=record_id_column
+        )
+
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
         ).value
 
-        print(f"{header}: {value}")
-        
-affected_record_ids = set()
+        if claim_id is None:
+            continue
 
-for row in missing_assessment_rows:
+        if record_cell.value is None:
 
-    record_id = verification_sheet.cell(
-        row=row,
-        column=record_id_column
-    ).value
+            derived_record_id = claim_id.rsplit("-", 1)[0]
 
-    affected_record_ids.add(record_id)
+            if derived_record_id in valid_record_ids:
 
-print("\n=== Source Evidence for Missing Assessments ===")
+                record_cell.value = derived_record_id
+                reconstructed_rows.append(row)
 
-for row in range(2, news_sheet.max_row + 1):
+            else:
+                unresolved_rows.append(row)
 
-    record_id = news_sheet.cell(
-        row=row,
-        column=news_record_id_column
-    ).value
+                print("\n=== Bulk Record ID Reconstruction ===")
 
-    if record_id in affected_record_ids:
+    print("Successfully reconstructed:", len(reconstructed_rows))
+    print("Unresolved Record IDs:", len(unresolved_rows))
+    print("Corrected Excel rows:", reconstructed_rows)
+    print("Unresolved Excel rows:", unresolved_rows)
 
-        print(f"\nRecord ID: {record_id}")
+    log_audit(
+        quality_dimension="Completeness",
+        audit_check="Bulk missing Record ID reconstruction",
+        expected_result="All missing Record IDs reconstructed",
+        actual_result=(
+            f"{len(reconstructed_rows)} reconstructed; "
+            f"{len(unresolved_rows)} unresolved"
+        ),
+        audit_status="PASS" if not unresolved_rows else "FAIL",
+        issues_identified=(
+            f"{len(reconstructed_rows) + len(unresolved_rows)} "
+            "missing Record IDs in populated claim rows"
+        ),
+        corrective_action=(
+            "Derived Record IDs from Claim IDs and verified "
+            f"against News_Dataset. Corrected rows: {reconstructed_rows}"
+        )
+    )
+
+    print("\n=== Fifth Audit Entry ===")
+
+    for cell in audit_sheet[6][:9]:
+        print(cell.value)
+
+    print("Next available audit row:", next_audit_row)
+
+    missing_record_rows = []
+    invalid_record_rows = []
+    mismatched_rows = []
+    duplicate_claim_ids = []
+
+    seen_claim_ids = set()
+
+    total_claims = 0
+
+    for row in range(2, verification_sheet.max_row + 1):
+
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
+        ).value
+
+        record_id = verification_sheet.cell(
+            row=row,
+            column=record_id_column
+        ).value
+
+        if claim_id is None:
+            continue
+
+        total_claims += 1
+
+        # Check Claim ID uniqueness
+        if claim_id in seen_claim_ids:
+            duplicate_claim_ids.append(claim_id)
+        else:
+            seen_claim_ids.add(claim_id)
+
+        # Check Record ID completeness
+        if record_id is None:
+            missing_record_rows.append(row)
+            continue
+
+        # Check Record ID validity
+        if record_id not in valid_record_ids:
+            invalid_record_rows.append(row)
+
+        # Check consistency between Claim ID and Record ID
+        derived_record_id = claim_id.rsplit("-", 1)[0]
+
+        if record_id != derived_record_id:
+            mismatched_rows.append(row)
+
+    print("\n=== Referential Integrity Validation ===")
+
+    print("Total claims inspected:", total_claims)
+    print("Unique Claim IDs:", len(seen_claim_ids))
+    print("Missing Record IDs:", len(missing_record_rows))
+    print("Invalid Record IDs:", len(invalid_record_rows))
+    print("Mismatched Record IDs:", len(mismatched_rows))
+    print("Duplicate Claim IDs:", len(duplicate_claim_ids))
+
+    if (
+        total_claims == 125
+        and not missing_record_rows
+        and not invalid_record_rows
+        and not mismatched_rows
+        and not duplicate_claim_ids
+    ):
+        integrity_status = "PASS"
+
+    else:
+        integrity_status = "FAIL"
+
+    print("Overall integrity status:", integrity_status)
+
+    log_audit(
+        quality_dimension="Referential Integrity",
+        audit_check="Post-cleaning identifier validation",
+        expected_result="125 unique and correctly linked claims",
+        actual_result=(
+            f"Claims: {total_claims}; "
+            f"Unique: {len(seen_claim_ids)}; "
+            f"Missing: {len(missing_record_rows)}; "
+            f"Invalid: {len(invalid_record_rows)}; "
+            f"Mismatched: {len(mismatched_rows)}; "
+            f"Duplicates: {len(duplicate_claim_ids)}"
+        ),
+        audit_status=integrity_status,
+        issues_identified=(
+            "None" if integrity_status == "PASS"
+            else (
+                f"Missing rows: {missing_record_rows}; "
+                f"Invalid rows: {invalid_record_rows}; "
+                f"Mismatched rows: {mismatched_rows}; "
+                f"Duplicate IDs: {duplicate_claim_ids}"
+            )
+        ),
+        corrective_action=(
+            "None required" if integrity_status == "PASS"
+            else "Investigate remaining identifier issues"
+        )
+    )
+
+    data_sheets = [
+        news_sheet,
+        verification_sheet,
+        category_sheet
+    ]
+
+    def get_hyperlinks():
+        hyperlinks = {}
+
+        for sheet in data_sheets:
+            for row in sheet.iter_rows():
+                for cell in row:
+                    if cell.hyperlink is not None:
+                        hyperlinks[(sheet.title, cell.coordinate)] = (
+                            cell.hyperlink.target,
+                            cell.hyperlink.location
+                        )
+
+        return hyperlinks
+
+
+    hyperlinks_before = get_hyperlinks()
+
+    print("\nHyperlinks before cleaning:", len(hyperlinks_before))
+
+    whitespace_changes = []
+    skipped_cells = []
+
+    for sheet in data_sheets:
+
+        for row in sheet.iter_rows(min_row=2):
+
+            for cell in row:
+
+                if isinstance(cell.value, str) and cell.data_type != "f":
+
+                    original_value = cell.value
+                    cleaned_value = original_value.strip()
+
+                    if original_value != cleaned_value:
+
+                        if not cleaned_value and cell.hyperlink is not None:
+                            skipped_cells.append(
+                                (sheet.title, cell.coordinate)
+                            )
+                            continue
+
+                        cell.value = cleaned_value if cleaned_value else None
+
+                        whitespace_changes.append(
+                            (sheet.title, cell.coordinate)
+                        )
+
+    hyperlinks_after = get_hyperlinks()
+
+    hyperlinks_preserved = hyperlinks_before == hyperlinks_after
+
+    print("\n=== Whitespace Cleaning Results ===")
+
+    print("Whitespace issues corrected:", len(whitespace_changes))
+    print("Corrected cells:", whitespace_changes)
+    print("Skipped cells:", skipped_cells)
+
+    print("Hyperlinks before:", len(hyperlinks_before))
+    print("Hyperlinks after:", len(hyperlinks_after))
+    print("Hyperlinks preserved:", hyperlinks_preserved)
+
+    remaining_whitespace = []
+
+    for sheet in data_sheets:
+
+        for row in sheet.iter_rows(min_row=2):
+
+            for cell in row:
+
+                if isinstance(cell.value, str) and cell.data_type != "f":
+
+                    if cell.value != cell.value.strip():
+
+                        remaining_whitespace.append(
+                            (sheet.title, cell.coordinate)
+                        )
+
+    print("\n=== Whitespace Validation ===")
+
+    print("Remaining whitespace issues:", len(remaining_whitespace))
+    print("Affected cells:", remaining_whitespace)
+
+    if not remaining_whitespace and hyperlinks_preserved:
+        whitespace_status = "PASS"
+    else:
+        whitespace_status = "FAIL"
+
+    print("Whitespace cleaning status:", whitespace_status)
+
+    log_audit(
+        quality_dimension="Consistency",
+        audit_check="Surrounding whitespace removal",
+        expected_result=(
+            "No surrounding whitespace and all hyperlinks preserved"
+        ),
+        actual_result=(
+            f"{len(whitespace_changes)} cells corrected; "
+            f"{len(remaining_whitespace)} remaining issues; "
+            f"{len(hyperlinks_after)} hyperlinks retained"
+        ),
+        audit_status=whitespace_status,
+        issues_identified=(
+            f"{len(whitespace_changes) + len(remaining_whitespace)} "
+            "cells containing surrounding whitespace"
+        ),
+        corrective_action=(
+            "Removed surrounding whitespace using strip(). "
+            f"Corrected cells: {whitespace_changes}. "
+            f"Hyperlinks preserved: {hyperlinks_preserved}"
+        )
+    )
+
+    print("\n=== Seventh Audit Entry ===")
+
+    for cell in audit_sheet[8][:9]:
+        print(cell.value)
+
+    print("Next available audit row:", next_audit_row)
+
+    publication_date_column = news_headers["Publication Date"]
+
+    missing_date_rows = []
+
+    for row in range(2, news_sheet.max_row + 1):
+
+        record_id = news_sheet.cell(
+            row=row,
+            column=news_record_id_column
+        ).value
+
+        publication_date = news_sheet.cell(
+            row=row,
+            column=publication_date_column
+        ).value
+
+        if record_id is None:
+            continue
+
+        if publication_date is None:
+            missing_date_rows.append(row)
+
+    print("\n=== Missing Publication Date Investigation ===")
+
+    print("Missing publication dates:", len(missing_date_rows))
+    print("Affected Excel rows:", missing_date_rows)
+
+    for row in missing_date_rows:
+
+        print(f"\nExcel row: {row}")
 
         for cell in news_sheet[row]:
 
@@ -760,364 +607,517 @@ for row in range(2, news_sheet.max_row + 1):
 
                 if cell.hyperlink is not None:
                     print(f"Source URL: {cell.hyperlink.target}")
-                    
-verified_assessments = {
-    "QNT-025-C01": "Confirmed",
-    "QNT-025-C02": "Confirmed as announced",
-    "QNT-025-C03": "Confirmed",
-    "QNT-025-C04": "Confirmed",
-    "QNT-025-C05": "Confirmed as announced"
-}
 
-corrected_assessment_rows = []
-unresolved_assessment_rows = []
+    verified_publication_date = date(2026, 11, 16)
 
-for row in missing_assessment_rows:
+    if len(missing_date_rows) != 1:
+        raise ValueError("Unexpected number of missing publication dates.")
 
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
+    for row in missing_date_rows:
 
-    assessment_cell = verification_sheet.cell(
-        row=row,
-        column=assessment_column
+        record_id = news_sheet.cell(
+            row=row,
+            column=news_record_id_column
+        ).value
+
+        publication_date_cell = news_sheet.cell(
+            row=row,
+            column=publication_date_column
+        )
+
+        if record_id == "QNT-017" and publication_date_cell.value is None:
+
+            publication_date_cell.value = verified_publication_date
+
+            print(f"Publication date corrected for {record_id}")
+            print("Verified publication date:", publication_date_cell.value)
+
+        else:
+            raise ValueError("Publication date correction conditions not met.")
+
+    log_audit(
+        quality_dimension="Completeness and Accuracy",
+        audit_check="Missing publication date resolution",
+        expected_result="Publication date verified against original source",
+        actual_result="QNT-017 publication date set to 2026-11-16",
+        audit_status="PASS",
+        issues_identified="Missing publication date for QNT-017 in row 18",
+        corrective_action=(
+            "Verified publication date against IBM Newsroom "
+            "and Quantum Computing Report. "
+            "Primary evidence: "
+            "https://newsroom.ibm.com/blog-pelagos-accelerates-quantum-error-correction-decoding-at-scale"
+        )
     )
+
+    print("\n=== Eighth Audit Entry ===")
+
+    for cell in audit_sheet[9][:9]:
+        print(cell.value)
+
+    print("Next available audit row:", next_audit_row)
+
+    assessment_column = headers["Assessment"]
+
+    missing_assessment_rows = []
+
+    for row in range(2, verification_sheet.max_row + 1):
+
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
+        ).value
+
+        assessment = verification_sheet.cell(
+            row=row,
+            column=assessment_column
+        ).value
+
+        if claim_id is None:
+            continue
+
+        if assessment is None:
+            missing_assessment_rows.append(row)
+
+    print("\n=== Missing Assessment Investigation ===")
+
+    print("Missing assessments:", len(missing_assessment_rows))
+    print("Affected Excel rows:", missing_assessment_rows)
+
+    assessment_counts = {}
+
+    for row in range(2, verification_sheet.max_row + 1):
+
+        assessment = verification_sheet.cell(
+            row=row,
+            column=assessment_column
+        ).value
+
+        if assessment is not None:
+
+            assessment_counts[assessment] = (
+                assessment_counts.get(assessment, 0) + 1
+            )
+
+    print("\n=== Existing Assessment Categories ===")
+
+    for assessment, count in assessment_counts.items():
+
+        print(f"{assessment}: {count}")
+
+    print("\n=== Claims with Missing Assessments ===")
+
+    for row in missing_assessment_rows:
+
+        print(f"\nExcel row: {row}")
+
+        for header, column in headers.items():
+
+            value = verification_sheet.cell(
+                row=row,
+                column=column
+            ).value
+
+            print(f"{header}: {value}")
+
+    affected_record_ids = set()
+
+    for row in missing_assessment_rows:
+
+        record_id = verification_sheet.cell(
+            row=row,
+            column=record_id_column
+        ).value
+
+        affected_record_ids.add(record_id)
+
+    print("\n=== Source Evidence for Missing Assessments ===")
+
+    for row in range(2, news_sheet.max_row + 1):
+
+        record_id = news_sheet.cell(
+            row=row,
+            column=news_record_id_column
+        ).value
+
+        if record_id in affected_record_ids:
+
+            print(f"\nRecord ID: {record_id}")
+
+            for cell in news_sheet[row]:
+
+                if cell.value is not None:
+
+                    header = news_sheet.cell(
+                        row=1,
+                        column=cell.column
+                    ).value
+
+                    print(f"{header}: {cell.value}")
+
+                    if cell.hyperlink is not None:
+                        print(f"Source URL: {cell.hyperlink.target}")
+
+    verified_assessments = {
+        "QNT-025-C01": "Confirmed",
+        "QNT-025-C02": "Confirmed as announced",
+        "QNT-025-C03": "Confirmed",
+        "QNT-025-C04": "Confirmed",
+        "QNT-025-C05": "Confirmed as announced"
+    }
+
+    corrected_assessment_rows = []
+    unresolved_assessment_rows = []
+
+    for row in missing_assessment_rows:
+
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
+        ).value
+
+        assessment_cell = verification_sheet.cell(
+            row=row,
+            column=assessment_column
+        )
+
+        if (
+            claim_id in verified_assessments
+            and assessment_cell.value is None
+        ):
+
+            assessment_cell.value = verified_assessments[claim_id]
+
+            corrected_assessment_rows.append(row)
+
+            print(f"{claim_id}: {assessment_cell.value}")
+
+        else:
+            unresolved_assessment_rows.append(row)
+
+    print("\n=== Assessment Correction Results ===")
+
+    print("Assessments corrected:", len(corrected_assessment_rows))
+    print("Corrected Excel rows:", corrected_assessment_rows)
+    print("Unresolved assessments:", len(unresolved_assessment_rows))
 
     if (
-        claim_id in verified_assessments
-        and assessment_cell.value is None
+        len(corrected_assessment_rows) == 5
+        and not unresolved_assessment_rows
     ):
-
-        assessment_cell.value = verified_assessments[claim_id]
-
-        corrected_assessment_rows.append(row)
-
-        print(f"{claim_id}: {assessment_cell.value}")
-
+        assessment_status = "PASS"
     else:
-        unresolved_assessment_rows.append(row)
-        
-print("\n=== Assessment Correction Results ===")
+        assessment_status = "FAIL"
 
-print("Assessments corrected:", len(corrected_assessment_rows))
-print("Corrected Excel rows:", corrected_assessment_rows)
-print("Unresolved assessments:", len(unresolved_assessment_rows))
+    print("Assessment correction status:", assessment_status)
 
-if (
-    len(corrected_assessment_rows) == 5
-    and not unresolved_assessment_rows
-):
-    assessment_status = "PASS"
-else:
-    assessment_status = "FAIL"
-
-print("Assessment correction status:", assessment_status)
-
-log_audit(
-    quality_dimension="Completeness and Accuracy",
-    audit_check="Missing claim assessment resolution",
-    expected_result="Five missing assessments resolved using source evidence",
-    actual_result=(
-        f"{len(corrected_assessment_rows)} corrected; "
-        f"{len(unresolved_assessment_rows)} unresolved"
-    ),
-    audit_status=assessment_status,
-    issues_identified="Five missing assessments associated with QNT-025",
-    corrective_action=(
-        f"Applied verified assessments: {verified_assessments}. "
-        "Distinguished confirmed facts from funding ceilings "
-        "and announced development objectives. "
-        "Evidence: "
-        "https://www.nist.gov/news-events/news/2026/11/department-commerce-announces-finalization-chips-rd-award-atom-computing; "
-        "https://www.nist.gov/news-events/news/2026/05/department-commerce-announces-letters-intent-9-companies-2-billion"
-    )
-)         
-
-assessment_mapping = {
-    "Confrmed as announced": "Confirmed as announced",
-    "confirmed as announced": "Confirmed as announced"
-}
-
-standardised_assessment_rows = []
-
-for row in range(2, verification_sheet.max_row + 1):
-
-    assessment_cell = verification_sheet.cell(
-        row=row,
-        column=assessment_column
+    log_audit(
+        quality_dimension="Completeness and Accuracy",
+        audit_check="Missing claim assessment resolution",
+        expected_result="Five missing assessments resolved using source evidence",
+        actual_result=(
+            f"{len(corrected_assessment_rows)} corrected; "
+            f"{len(unresolved_assessment_rows)} unresolved"
+        ),
+        audit_status=assessment_status,
+        issues_identified="Five missing assessments associated with QNT-025",
+        corrective_action=(
+            f"Applied verified assessments: {verified_assessments}. "
+            "Distinguished confirmed facts from funding ceilings "
+            "and announced development objectives. "
+            "Evidence: "
+            "https://www.nist.gov/news-events/news/2026/11/department-commerce-announces-finalization-chips-rd-award-atom-computing; "
+            "https://www.nist.gov/news-events/news/2026/05/department-commerce-announces-letters-intent-9-companies-2-billion"
+        )
     )
 
-    original_assessment = assessment_cell.value
+    assessment_mapping = {
+        "Confrmed as announced": "Confirmed as announced",
+        "confirmed as announced": "Confirmed as announced"
+    }
 
-    if original_assessment in assessment_mapping:
+    standardised_assessment_rows = []
 
-        corrected_assessment = assessment_mapping[original_assessment]
+    for row in range(2, verification_sheet.max_row + 1):
 
-        assessment_cell.value = corrected_assessment
-
-        standardised_assessment_rows.append(row)
-
-        print(
-            f"Row {row}: {original_assessment} "
-            f"-> {corrected_assessment}"
+        assessment_cell = verification_sheet.cell(
+            row=row,
+            column=assessment_column
         )
 
-print("\nAssessments standardised:", len(standardised_assessment_rows))
+        original_assessment = assessment_cell.value
 
-valid_assessments = {
-    "Confirmed",
-    "Confirmed as announced",
-    "Confirmed as reported",
-    "Not established"
-}
+        if original_assessment in assessment_mapping:
 
-final_assessment_counts = {}
-invalid_assessment_rows = []
+            corrected_assessment = assessment_mapping[original_assessment]
 
-for row in range(2, verification_sheet.max_row + 1):
+            assessment_cell.value = corrected_assessment
 
-    claim_id = verification_sheet.cell(
-        row=row,
-        column=claim_id_column
-    ).value
+            standardised_assessment_rows.append(row)
 
-    assessment = verification_sheet.cell(
-        row=row,
-        column=assessment_column
-    ).value
+            print(
+                f"Row {row}: {original_assessment} "
+                f"-> {corrected_assessment}"
+            )
 
-    if claim_id is None:
-        continue
+    print("\nAssessments standardised:", len(standardised_assessment_rows))
 
-    if assessment not in valid_assessments:
+    valid_assessments = {
+        "Confirmed",
+        "Confirmed as announced",
+        "Confirmed as reported",
+        "Not established"
+    }
 
-        invalid_assessment_rows.append(row)
+    final_assessment_counts = {}
+    invalid_assessment_rows = []
 
+    for row in range(2, verification_sheet.max_row + 1):
+
+        claim_id = verification_sheet.cell(
+            row=row,
+            column=claim_id_column
+        ).value
+
+        assessment = verification_sheet.cell(
+            row=row,
+            column=assessment_column
+        ).value
+
+        if claim_id is None:
+            continue
+
+        if assessment not in valid_assessments:
+
+            invalid_assessment_rows.append(row)
+
+        else:
+
+            final_assessment_counts[assessment] = (
+                final_assessment_counts.get(assessment, 0) + 1
+            )
+
+    print("\n=== Standardised Assessment Distribution ===")
+
+    for assessment, count in final_assessment_counts.items():
+
+        print(f"{assessment}: {count}")
+
+    print("Total valid assessments:", sum(final_assessment_counts.values()))
+    print("Invalid assessment rows:", invalid_assessment_rows)
+
+    if (
+        not invalid_assessment_rows
+        and sum(final_assessment_counts.values()) == 125
+    ):
+        standardisation_status = "PASS"
     else:
+        standardisation_status = "FAIL"
 
-        final_assessment_counts[assessment] = (
-            final_assessment_counts.get(assessment, 0) + 1
+    print("Assessment standardisation status:", standardisation_status)
+
+    log_audit(
+        quality_dimension="Consistency and Validity",
+        audit_check="Assessment category standardisation",
+        expected_result="All 125 assessments use valid categories",
+        actual_result=(
+            f"{len(standardised_assessment_rows)} standardised; "
+            f"{len(invalid_assessment_rows)} invalid assessments"
+        ),
+        audit_status=standardisation_status,
+        issues_identified="Inconsistent assessment spelling and capitalisation",
+        corrective_action=(
+            f"Applied standardisation mapping: {assessment_mapping}. "
+            f"Corrected rows: {standardised_assessment_rows}"
+        )
+    )
+
+    verification_status_column = None
+
+    for header, column in news_headers.items():
+
+        if header.strip() == "Verification Status":
+
+            verification_status_column = column
+
+            print("Original header:", repr(header))
+            break
+
+    if verification_status_column is None:
+        raise ValueError("Verification Status column not found.")
+
+    print("Verification Status column:", verification_status_column)
+
+    verification_status_counts = {}
+
+    for row in range(2, news_sheet.max_row + 1):
+
+        record_id = news_sheet.cell(
+            row=row,
+            column=news_record_id_column
+        ).value
+
+        status = news_sheet.cell(
+            row=row,
+            column=verification_status_column
+        ).value
+
+        if record_id is None:
+            continue
+
+        verification_status_counts[status] = (
+            verification_status_counts.get(status, 0) + 1
         )
 
-print("\n=== Standardised Assessment Distribution ===")
+    print("\n=== Verification Status Distribution ===")
 
-for assessment, count in final_assessment_counts.items():
+    for status, count in verification_status_counts.items():
 
-    print(f"{assessment}: {count}")
+        print(f"{repr(status)}: {count}")
 
-print("Total valid assessments:", sum(final_assessment_counts.values()))
-print("Invalid assessment rows:", invalid_assessment_rows)
+    print("Total records inspected:", sum(verification_status_counts.values()))
 
-if (
-    not invalid_assessment_rows
-    and sum(final_assessment_counts.values()) == 125
-):
-    standardisation_status = "PASS"
-else:
-    standardisation_status = "FAIL"
-
-print("Assessment standardisation status:", standardisation_status)
-
-log_audit(
-    quality_dimension="Consistency and Validity",
-    audit_check="Assessment category standardisation",
-    expected_result="All 125 assessments use valid categories",
-    actual_result=(
-        f"{len(standardised_assessment_rows)} standardised; "
-        f"{len(invalid_assessment_rows)} invalid assessments"
-    ),
-    audit_status=standardisation_status,
-    issues_identified="Inconsistent assessment spelling and capitalisation",
-    corrective_action=(
-        f"Applied standardisation mapping: {assessment_mapping}. "
-        f"Corrected rows: {standardised_assessment_rows}"
-    )
-)
-
-verification_status_column = None
-
-for header, column in news_headers.items():
-
-    if header.strip() == "Verification Status":
-
-        verification_status_column = column
-
-        print("Original header:", repr(header))
-        break
-
-if verification_status_column is None:
-    raise ValueError("Verification Status column not found.")
-
-print("Verification Status column:", verification_status_column)
-
-verification_status_counts = {}
-
-for row in range(2, news_sheet.max_row + 1):
-
-    record_id = news_sheet.cell(
-        row=row,
-        column=news_record_id_column
-    ).value
-
-    status = news_sheet.cell(
-        row=row,
+    status_header_cell = news_sheet.cell(
+        row=1,
         column=verification_status_column
-    ).value
-
-    if record_id is None:
-        continue
-
-    verification_status_counts[status] = (
-        verification_status_counts.get(status, 0) + 1
     )
 
-print("\n=== Verification Status Distribution ===")
+    original_status_header = status_header_cell.value
+    cleaned_status_header = original_status_header.strip()
 
-for status, count in verification_status_counts.items():
+    if original_status_header != cleaned_status_header:
 
-    print(f"{repr(status)}: {count}")
+        if cleaned_status_header in news_headers:
+            raise ValueError("Column header correction would create a duplicate.")
 
-print("Total records inspected:", sum(verification_status_counts.values()))
+        status_header_cell.value = cleaned_status_header
 
-status_header_cell = news_sheet.cell(
-    row=1,
-    column=verification_status_column
-)
+        news_headers.pop(original_status_header)
+        news_headers[cleaned_status_header] = verification_status_column
 
-original_status_header = status_header_cell.value
-cleaned_status_header = original_status_header.strip()
+    print("\n=== Column Header Standardisation ===")
 
-if original_status_header != cleaned_status_header:
+    print("Original header:", repr(original_status_header))
+    print("Cleaned header:", repr(status_header_cell.value))
 
-    if cleaned_status_header in news_headers:
-        raise ValueError("Column header correction would create a duplicate.")
-
-    status_header_cell.value = cleaned_status_header
-
-    news_headers.pop(original_status_header)
-    news_headers[cleaned_status_header] = verification_status_column
-
-print("\n=== Column Header Standardisation ===")
-
-print("Original header:", repr(original_status_header))
-print("Cleaned header:", repr(status_header_cell.value))
-
-verification_status_check = (
-    verification_status_counts == {"Primary source confirmed": 25}
-    and status_header_cell.value == "Verification Status"
-)
-
-log_audit(
-    quality_dimension="Consistency and Structural Validity",
-    audit_check="Verification Status standardisation",
-    expected_result="Consistent status values and standardised header",
-    actual_result=(
-        f"Status distribution: {verification_status_counts}; "
-        f"Header: {status_header_cell.value}"
-    ),
-    audit_status="PASS" if verification_status_check else "FAIL",
-    issues_identified=(
-        "Misspelled dropdown category and trailing whitespace in header"
-    ),
-    corrective_action=(
-        "Dropdown category corrected at the Google Sheets source. "
-        "Trailing whitespace removed from the processed workbook header."
+    verification_status_check = (
+        verification_status_counts == {"Primary source confirmed": 25}
+        and status_header_cell.value == "Verification Status"
     )
-)
 
-PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    log_audit(
+        quality_dimension="Consistency and Structural Validity",
+        audit_check="Verification Status standardisation",
+        expected_result="Consistent status values and standardised header",
+        actual_result=(
+            f"Status distribution: {verification_status_counts}; "
+            f"Header: {status_header_cell.value}"
+        ),
+        audit_status="PASS" if verification_status_check else "FAIL",
+        issues_identified=(
+            "Misspelled dropdown category and trailing whitespace in header"
+        ),
+        corrective_action=(
+            "Dropdown category corrected at the Google Sheets source. "
+            "Trailing whitespace removed from the processed workbook header."
+        )
+    )
 
-if RAW_FILE.resolve() == CLEANED_FILE.resolve():
-    raise ValueError("The cleaned output cannot overwrite the raw workbook.")
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-workbook.save(CLEANED_FILE)
+    if RAW_FILE.resolve() == CLEANED_FILE.resolve():
+        raise ValueError("The cleaned output cannot overwrite the raw workbook.")
 
-print("\n=== Cleaned Workbook Export ===")
+    workbook.save(CLEANED_FILE)
 
-print("Cleaned workbook saved to:", CLEANED_FILE)
-print("Output file exists:", CLEANED_FILE.exists())
+    print("\n=== Cleaned Workbook Export ===")
 
-exported_workbook = load_workbook(CLEANED_FILE)
+    print("Cleaned workbook saved to:", CLEANED_FILE)
+    print("Output file exists:", CLEANED_FILE.exists())
 
-print("\n=== Exported Workbook Validation ===")
+    exported_workbook = load_workbook(CLEANED_FILE)
 
-print("Exported worksheets:", exported_workbook.sheetnames)
+    print("\n=== Exported Workbook Validation ===")
 
-print(
-    "Worksheet structure preserved:",
-    exported_workbook.sheetnames == workbook.sheetnames
-)
+    print("Exported worksheets:", exported_workbook.sheetnames)
 
-exported_data = pd.read_excel(
-    CLEANED_FILE,
-    sheet_name=None
-)
+    print(
+        "Worksheet structure preserved:",
+        exported_workbook.sheetnames == workbook.sheetnames
+    )
 
-print("\n=== Exported Dataset Dimensions ===")
+    exported_data = pd.read_excel(
+        CLEANED_FILE,
+        sheet_name=None
+    )
 
-for sheet_name, dataframe in exported_data.items():
+    print("\n=== Exported Dataset Dimensions ===")
 
-    print(f"{sheet_name}: {dataframe.shape}")
+    for sheet_name, dataframe in exported_data.items():
 
-print("\n=== Exported Missing Value Validation ===")
+        print(f"{sheet_name}: {dataframe.shape}")
 
-total_missing_values = 0
+    print("\n=== Exported Missing Value Validation ===")
 
-for sheet_name in [
-    "News_Dataset",
-    "Verification_Log",
-    "Category_Guide"
-]:
+    total_missing_values = 0
 
-    dataframe = exported_data[sheet_name]
+    for sheet_name in [
+        "News_Dataset",
+        "Verification_Log",
+        "Category_Guide"
+    ]:
 
-    missing_values = dataframe.isna().sum().sum()
+        dataframe = exported_data[sheet_name]
 
-    total_missing_values += missing_values
+        missing_values = dataframe.isna().sum().sum()
 
-    print(f"{sheet_name}: {missing_values} missing values")
+        total_missing_values += missing_values
 
-print("Total remaining missing values:", total_missing_values)
+        print(f"{sheet_name}: {missing_values} missing values")
 
-exported_hyperlinks = {}
+    print("Total remaining missing values:", total_missing_values)
 
-for sheet in exported_workbook.worksheets:
+    exported_hyperlinks = {}
 
-    for row in sheet.iter_rows():
+    for sheet in exported_workbook.worksheets:
 
-        for cell in row:
+        for row in sheet.iter_rows():
 
-            if cell.hyperlink is not None:
+            for cell in row:
 
-                exported_hyperlinks[(sheet.title, cell.coordinate)] = (
-                    cell.hyperlink.target,
-                    cell.hyperlink.location
-                )
+                if cell.hyperlink is not None:
 
-print("\n=== Exported Hyperlink Validation ===")
+                    exported_hyperlinks[(sheet.title, cell.coordinate)] = (
+                        cell.hyperlink.target,
+                        cell.hyperlink.location
+                    )
 
-print("Original hyperlinks:", len(hyperlinks_before))
-print("Exported hyperlinks:", len(exported_hyperlinks))
+    print("\n=== Exported Hyperlink Validation ===")
 
-print(
-    "All hyperlinks preserved:",
-    hyperlinks_before == exported_hyperlinks
-)
+    print("Original hyperlinks:", len(hyperlinks_before))
+    print("Exported hyperlinks:", len(exported_hyperlinks))
 
-exported_audit = exported_data["Data_Quality_Audit"]
+    print(
+        "All hyperlinks preserved:",
+        hyperlinks_before == exported_hyperlinks
+    )
 
-print("\n=== Exported Audit Log Validation ===")
+    exported_audit = exported_data["Data_Quality_Audit"]
 
-print("Total audit entries:", len(exported_audit))
+    print("\n=== Exported Audit Log Validation ===")
 
-print(
-    "Unique audit IDs:",
-    exported_audit["Audit ID"].nunique()
-)
+    print("Total audit entries:", len(exported_audit))
 
-print("\nAudit status distribution:")
+    print(
+        "Unique audit IDs:",
+        exported_audit["Audit ID"].nunique()
+    )
 
-print(
-    exported_audit["Audit Status"].value_counts()
-)                                                                          
+    print("\nAudit status distribution:")
+
+    print(
+        exported_audit["Audit Status"].value_counts()
+    )
+
+if __name__ == '__main__':
+    main()

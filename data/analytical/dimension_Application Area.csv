@@ -1,0 +1,16 @@
+Organisation ID,Organisation Name,Technology Label,Associated_Records,Associations
+ORG-002,Aqarios GmbH,Combinatorial Optimisation,1,1
+ORG-031,Quantum XChange,Cybersecurity,1,1
+ORG-026,Q-CTRL,Drug Discovery,1,1
+ORG-032,Qubit Pharmaceuticals,Drug Discovery,1,1
+ORG-035,Sorbonne Université,Drug Discovery,1,1
+ORG-021,National Quantum Computing Center (NQCC),Materials and Molecular Simulation,1,1
+ORG-024,Phasecraft,Materials and Molecular Simulation,1,1
+ORG-005,Carahsoft Technology Corp,Public Sector Solutions,1,1
+ORG-015,IonQ,Public Sector Solutions,1,1
+ORG-009,Google Quantum AI,Scientific Research,1,1
+ORG-016,Lawrence Berkeley National Lab,Scientific Research,1,1
+ORG-026,Q-CTRL,Scientific Research,1,1
+ORG-028,QuEra Computing,Scientific Research,1,1
+ORG-032,Qubit Pharmaceuticals,Scientific Research,1,1
+ORG-035,Sorbonne Université,Scientific Research,1,1

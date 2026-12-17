@@ -1,0 +1,59 @@
+Organisation ID,Organisation Name,Technology Label,Associated_Records,Associations
+ORG-001,AMD,Quantum-Classical Integration,2,2
+ORG-012,IBM,Quantum-Classical Integration,2,2
+ORG-004,BlueQubit,AI-Assisted Quantum Computing,1,1
+ORG-010,HAIQ Consortium,AI-Assisted Quantum Computing,1,1
+ORG-017,Leiden University,AI-Assisted Quantum Computing,1,1
+ORG-031,Quantum XChange,Cryptographic Key Management,1,1
+ORG-022,ParityQC,Fault-Tolerant Computing,1,1
+ORG-023,Pasqal,Fault-Tolerant Computing,1,1
+ORG-030,Quantinuum,Fault-Tolerant Computing,1,1
+ORG-034,RIKEN,Fault-Tolerant Computing,1,1
+ORG-036,Thales Nederland,Fault-Tolerant Computing,1,1
+ORG-003,Atom Computing,Hardware and Systems Integration,1,1
+ORG-008,Fermilab,Hardware and Systems Integration,1,1
+ORG-012,IBM,Hardware and Systems Integration,1,1
+ORG-020,NVIDIA,Hardware and Systems Integration,1,1
+ORG-002,Aqarios GmbH,Quantum Algorithms,1,1
+ORG-004,BlueQubit,Quantum Algorithms,1,1
+ORG-021,National Quantum Computing Center (NQCC),Quantum Algorithms,1,1
+ORG-024,Phasecraft,Quantum Algorithms,1,1
+ORG-009,Google Quantum AI,Quantum Contextuality,1,1
+ORG-010,HAIQ Consortium,Quantum Control,1,1
+ORG-017,Leiden University,Quantum Control,1,1
+ORG-001,AMD,Quantum Error Correction,1,1
+ORG-004,BlueQubit,Quantum Error Correction,1,1
+ORG-010,HAIQ Consortium,Quantum Error Correction,1,1
+ORG-012,IBM,Quantum Error Correction,1,1
+ORG-013,IQM Quantum Computers,Quantum Error Correction,1,1
+ORG-017,Leiden University,Quantum Error Correction,1,1
+ORG-022,ParityQC,Quantum Error Correction,1,1
+ORG-023,Pasqal,Quantum Error Correction,1,1
+ORG-033,Quint Computing,Quantum Error Correction,1,1
+ORG-036,Thales Nederland,Quantum Error Correction,1,1
+ORG-009,Google Quantum AI,Quantum Hardware Benchmarking,1,1
+ORG-003,Atom Computing,Quantum Hardware Scaling,1,1
+ORG-007,Diraq,Quantum Hardware Scaling,1,1
+ORG-013,IQM Quantum Computers,Quantum Hardware Scaling,1,1
+ORG-014,Infleqtion,Quantum Interoperability,1,1
+ORG-039,memQ,Quantum Interoperability,1,1
+ORG-002,Aqarios GmbH,Quantum Optimisation,1,1
+ORG-006,D-Wave Quantum,Quantum Optimisation,1,1
+ORG-010,HAIQ Consortium,Quantum Optimisation,1,1
+ORG-017,Leiden University,Quantum Optimisation,1,1
+ORG-021,National Quantum Computing Center (NQCC),Quantum Optimisation,1,1
+ORG-024,Phasecraft,Quantum Optimisation,1,1
+ORG-026,Q-CTRL,Quantum Optimisation,1,1
+ORG-032,Qubit Pharmaceuticals,Quantum Optimisation,1,1
+ORG-035,Sorbonne Université,Quantum Optimisation,1,1
+ORG-004,BlueQubit,Quantum Simulation,1,1
+ORG-016,Lawrence Berkeley National Lab,Quantum Simulation,1,1
+ORG-021,National Quantum Computing Center (NQCC),Quantum Simulation,1,1
+ORG-024,Phasecraft,Quantum Simulation,1,1
+ORG-028,QuEra Computing,Quantum Simulation,1,1
+ORG-008,Fermilab,Quantum-Classical Integration,1,1
+ORG-013,IQM Quantum Computers,Quantum-Classical Integration,1,1
+ORG-020,NVIDIA,Quantum-Classical Integration,1,1
+ORG-025,PsiQuantum,Quantum-Classical Integration,1,1
+ORG-030,Quantinuum,Quantum-Classical Integration,1,1
+ORG-034,RIKEN,Quantum-Classical Integration,1,1

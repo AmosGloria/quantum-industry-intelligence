@@ -9,7 +9,6 @@ from quantum_industry_intelligence.config import PROJECT_PATHS
 from quantum_industry_intelligence.data_access import load_csv, load_workbook
 from quantum_industry_intelligence.validation.pipeline import run_validation
 
-
 def load_analysis_inputs() -> dict[str, pd.DataFrame]:
     workbook = load_workbook(
         PROJECT_PATHS.cleaned_news_workbook,
