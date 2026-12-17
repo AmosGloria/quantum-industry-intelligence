@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "summary": {
+    "critical": 0,
+    "warnings": 0,
+    "informational": 1,
+    "total": 1
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "code": "source-verification-separate",
+      "message": "Evidence location does not establish source verification or classification correctness.",
+      "dataset": null,
+      "rows": []
+    }
+  ]
+}
