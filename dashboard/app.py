@@ -17,7 +17,7 @@ from dashboard.services.data_service import (
 
 st.set_page_config(
     page_title="Quantum Industry Intelligence",
-    page_icon={FAVICON_PATH},
+    page_icon=str(FAVICON_PATH),
     layout="wide",
 )
 
