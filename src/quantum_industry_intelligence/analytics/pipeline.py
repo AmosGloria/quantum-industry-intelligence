@@ -7,6 +7,7 @@ from quantum_industry_intelligence.analytics.organization_technology import (
 )
 from quantum_industry_intelligence.config import PROJECT_PATHS
 from quantum_industry_intelligence.data_access import load_csv, load_workbook
+from quantum_industry_intelligence.serialization import write_csv
 from quantum_industry_intelligence.validation.pipeline import run_validation
 
 def load_analysis_inputs() -> dict[str, pd.DataFrame]:
@@ -55,7 +56,7 @@ def run_organization_technology_analysis(
 
         for name, output in outputs.items():
             if isinstance(output, pd.DataFrame):
-                output.to_csv(output_path / f"{name}.csv", index=False)
+                write_csv(output, output_path / f"{name}.csv")
 
     return outputs
 

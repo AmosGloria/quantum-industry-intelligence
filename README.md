@@ -29,6 +29,32 @@ Windows PowerShell:
 
 The dashboard is available at `http://localhost:8501`.
 
+## Deployment and Provenance
+
+Streamlit Community Cloud main file path:
+
+```text
+dashboard/app.py
+```
+
+Generated analytical CSV and JSON files use explicit UTF-8 encoding and LF
+line endings. The pipeline writes all staged outputs, computes SHA-256 hashes
+from those final bytes, and publishes the outputs and
+`data/analytical/pipeline_manifest.json` together. Do not edit analytical
+outputs or the manifest independently; provenance mismatches are intentional
+integrity failures.
+
+When redeploying, run the pipeline and commit its verified outputs and manifest:
+
+```powershell
+.\\.venv\\Scripts\\qii-pipeline.exe
+.\\.venv\\Scripts\\qii-quality.exe
+.\\.venv\\Scripts\\qii-acceptance.exe
+```
+
+See [Provenance Fix Completion Report](docs/provenance_fix_completion_report.md)
+for the root-cause investigation and verification results.
+
 ## Data and Evidence
 
 Primary analytical inputs are:

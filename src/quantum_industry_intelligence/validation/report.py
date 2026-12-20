@@ -97,8 +97,6 @@ class ValidationReport:
 
         output_path = Path(path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(
-            json.dumps(self.to_dict(), indent=2) + "\n",
-            encoding="utf-8",
-        )
+        with output_path.open("w", encoding="utf-8", newline="\n") as output:
+            output.write(json.dumps(self.to_dict(), indent=2) + "\n")
 

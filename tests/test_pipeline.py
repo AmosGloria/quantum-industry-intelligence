@@ -1,6 +1,7 @@
 import hashlib
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from unittest import mock
 
@@ -14,6 +15,29 @@ from quantum_industry_intelligence.validation.report import (
 
 
 class PipelineTests(unittest.TestCase):
+    def test_serialized_outputs_use_utf8_lf_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_directory = Path(temporary_directory) / "analytical"
+            run_pipeline(output_directory)
+
+            for output in output_directory.iterdir():
+                if output.suffix not in {".csv", ".json"}:
+                    continue
+                content = output.read_bytes()
+                self.assertNotIn(b"\r\n", content, output.name)
+                content.decode("utf-8")
+
+            manifest = json.loads(
+                (output_directory / "pipeline_manifest.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            for name, expected_hash in manifest["output_files"].items():
+                actual_hash = hashlib.sha256(
+                    (output_directory / name).read_bytes()
+                ).hexdigest()
+                self.assertEqual(actual_hash, expected_hash)
+
     def test_pipeline_publishes_complete_manifest_and_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_directory = Path(temporary_directory) / "analytical"

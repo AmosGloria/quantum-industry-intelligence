@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -30,6 +29,7 @@ from quantum_industry_intelligence.analytics.synthesis import (
     build_intelligence_synthesis,
 )
 from quantum_industry_intelligence.config import PROJECT_PATHS
+from quantum_industry_intelligence.serialization import write_csv, write_json
 from quantum_industry_intelligence.validation.pipeline import run_validation
 
 
@@ -60,7 +60,7 @@ def _write_csv_outputs(
 
     for name, frame in outputs.items():
         path = output_directory / f"{name}.csv"
-        frame.to_csv(path, index=False)
+        write_csv(frame, path)
         hashes[f"{name}.csv"] = _sha256(path)
 
     return hashes
@@ -291,19 +291,12 @@ def run_pipeline(
         output_hashes = _write_csv_outputs(outputs, staging_directory)
 
         coverage_path = staging_directory / "coverage_report.json"
-        coverage_path.write_text(
-            json.dumps(report, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        write_json(report, coverage_path)
         output_hashes["coverage_report.json"] = _sha256(coverage_path)
         synthesis_path = staging_directory / "intelligence_synthesis.json"
-        synthesis_path.write_text(
-            json.dumps(
-                report["intelligence_synthesis"],
-                indent=2,
-            )
-            + "\n",
-            encoding="utf-8",
+        write_json(
+            report["intelligence_synthesis"],
+            synthesis_path,
         )
         output_hashes["intelligence_synthesis.json"] = _sha256(
             synthesis_path
@@ -315,10 +308,7 @@ def run_pipeline(
             output_hashes,
         )
         manifest_path = staging_directory / "pipeline_manifest.json"
-        manifest_path.write_text(
-            json.dumps(manifest, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        write_json(manifest, manifest_path)
 
         destination.mkdir(parents=True, exist_ok=True)
         for path in sorted(staging_directory.iterdir()):

@@ -68,10 +68,8 @@ def run_acceptance_audit() -> dict[str, object]:
 
     output_path = PROJECT_PATHS.root / "reports" / "acceptance_report.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(report, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with output_path.open("w", encoding="utf-8", newline="\n") as output:
+        output.write(json.dumps(report, indent=2) + "\n")
     return report
 
 

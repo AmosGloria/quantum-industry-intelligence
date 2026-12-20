@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -6,6 +5,7 @@ import pandas as pd
 from quantum_industry_intelligence.standardization import (
     standardize_countries,
 )
+from quantum_industry_intelligence.serialization import write_csv, write_json
 
 
 def build_industry_category_distribution(
@@ -387,9 +387,6 @@ def write_coverage_outputs(
     output_path.mkdir(parents=True, exist_ok=True)
 
     for name, frame in outputs.items():
-        frame.to_csv(output_path / f"{name}.csv", index=False)
+        write_csv(frame, output_path / f"{name}.csv")
 
-    (output_path / "coverage_report.json").write_text(
-        json.dumps(report, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_json(report, output_path / "coverage_report.json")
