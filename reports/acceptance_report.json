@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "validation": {
+    "is_valid": true,
+    "critical": 0,
+    "warnings": 0,
+    "informational": 1
+  },
+  "required_documents_checked": 5,
+  "issues": [],
+  "metrics": {
+    "news_records": 25,
+    "verification_records": 125,
+    "organization_entities": 39,
+    "record_organization_relationships": 43,
+    "technology_assignments": 111,
+    "organization_technology_associations": 194,
+    "funding_records": 6
+  }
+}

@@ -119,6 +119,7 @@ def load_dashboard_data(
         "funding_organizations": "funding_organizations.csv",
         "evidence_sensitivity": "evidence_and_sensitivity.csv",
         "sensitivity": "sensitivity.csv",
+        "intelligence_synthesis": "intelligence_synthesis.csv",
     }
 
     missing = [

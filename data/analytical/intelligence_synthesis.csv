@@ -1,0 +1,7 @@
+Signal ID,Domain,Signal,Evidence Basis,Confidence,Limitations
+synthesis-category-lead,Industry activity,Partnerships is the largest reported category with 8 records (32.0%).,Pipeline industry_category_distribution,Descriptive,Pilot coverage; categories are not global shares.
+synthesis-organization-lead,Organization activity,IBM has the largest record association count in the pilot (4 records).,Organization-record mappings and source records,Descriptive,Association does not establish direct attribution.
+synthesis-technology-lead,Technology activity,Scientific Research leads its technology dimension in record associations (3 records).,Technology mappings and taxonomy,Descriptive,One record may contain several technology assignments.
+synthesis-geography-lead,Geography,United States is the leading country-category location in the pilot (5 records).,Standardized source-country fields,Descriptive,"Country reflects reporting context, not activity scope."
+synthesis-funding-posture,Funding,6 funding records represent 24.0% of the pilot.,Primary category and organization funding links,Descriptive,Structured funding amounts are unavailable.
+synthesis-dataset-scale,Dataset scale,"The current pilot contains 25 records, 39 organizations, and 40 technologies with associations.",Validated cleaned dataset and controlled mappings,High,"This is a pilot, not comprehensive global coverage."

@@ -50,5 +50,113 @@
     "The pilot dataset is not comprehensive global industry coverage.",
     "Evidence location is not independent source verification.",
     "Organization type is not available as validated reference data."
-  ]
+  ],
+  "intelligence_synthesis": {
+    "status": "success",
+    "scope": "evidence-linked descriptive synthesis",
+    "record_count": 25,
+    "organization_count": 39,
+    "technology_count": 40,
+    "signal_count": 6,
+    "signals": [
+      {
+        "Signal ID": "synthesis-category-lead",
+        "Domain": "Industry activity",
+        "Signal": "Partnerships is the largest reported category with 8 records (32.0%).",
+        "Evidence Basis": "Pipeline industry_category_distribution",
+        "Confidence": "Descriptive",
+        "Limitations": "Pilot coverage; categories are not global shares."
+      },
+      {
+        "Signal ID": "synthesis-organization-lead",
+        "Domain": "Organization activity",
+        "Signal": "IBM has the largest record association count in the pilot (4 records).",
+        "Evidence Basis": "Organization-record mappings and source records",
+        "Confidence": "Descriptive",
+        "Limitations": "Association does not establish direct attribution."
+      },
+      {
+        "Signal ID": "synthesis-technology-lead",
+        "Domain": "Technology activity",
+        "Signal": "Scientific Research leads its technology dimension in record associations (3 records).",
+        "Evidence Basis": "Technology mappings and taxonomy",
+        "Confidence": "Descriptive",
+        "Limitations": "One record may contain several technology assignments."
+      },
+      {
+        "Signal ID": "synthesis-geography-lead",
+        "Domain": "Geography",
+        "Signal": "United States is the leading country-category location in the pilot (5 records).",
+        "Evidence Basis": "Standardized source-country fields",
+        "Confidence": "Descriptive",
+        "Limitations": "Country reflects reporting context, not activity scope."
+      },
+      {
+        "Signal ID": "synthesis-funding-posture",
+        "Domain": "Funding",
+        "Signal": "6 funding records represent 24.0% of the pilot.",
+        "Evidence Basis": "Primary category and organization funding links",
+        "Confidence": "Descriptive",
+        "Limitations": "Structured funding amounts are unavailable."
+      },
+      {
+        "Signal ID": "synthesis-dataset-scale",
+        "Domain": "Dataset scale",
+        "Signal": "The current pilot contains 25 records, 39 organizations, and 40 technologies with associations.",
+        "Evidence Basis": "Validated cleaned dataset and controlled mappings",
+        "Confidence": "High",
+        "Limitations": "This is a pilot, not comprehensive global coverage."
+      }
+    ],
+    "unsupported_claims": [
+      "No direct organization attribution claim is inferred.",
+      "No investment amount ranking is produced.",
+      "No forecast or global-market-share claim is produced."
+    ],
+    "coverage_status": {
+      "industry_categories": {
+        "available": true,
+        "records": 25
+      },
+      "organization_activity": {
+        "available": true,
+        "organizations": 39
+      },
+      "technology_intelligence": {
+        "available": true,
+        "technology_labels": 40
+      },
+      "geographical_intelligence": {
+        "available": true,
+        "source_countries": 10
+      },
+      "temporal_intelligence": {
+        "available": true,
+        "announcement_range": [
+          "2026-09-21",
+          "2026-11-24"
+        ],
+        "publication_range": [
+          "2026-11-03",
+          "2026-11-28"
+        ]
+      },
+      "funding_intelligence": {
+        "available": true,
+        "funding_records": 6,
+        "structured_amounts": false
+      },
+      "evidence_and_sensitivity": {
+        "available": true,
+        "unlocated_evidence": 0
+      }
+    },
+    "limitations": [
+      "Development Status is free-text and has 24 distinct values; no standardized status distribution is inferred.",
+      "Funding amounts are not structured fields; amount analysis is not reported.",
+      "The pilot dataset is not comprehensive global industry coverage.",
+      "Evidence location is not independent source verification.",
+      "Organization type is not available as validated reference data."
+    ]
+  }
 }

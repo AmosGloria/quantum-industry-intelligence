@@ -18,6 +18,8 @@ qii-validate = "quantum_industry_intelligence.validation.pipeline:main"
 qii-organization-technology = "quantum_industry_intelligence.analytics.pipeline:main"
 qii-coverage = "quantum_industry_intelligence.analytics.coverage_pipeline:main"
 qii-pipeline = "quantum_industry_intelligence.pipelines.run_pipeline:main"
+qii-quality = "quantum_industry_intelligence.quality:main"
+qii-acceptance = "quantum_industry_intelligence.acceptance:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

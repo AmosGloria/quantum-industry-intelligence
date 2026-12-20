@@ -1,7 +1,7 @@
 {
   "pipeline": "quantum-industry-intelligence",
   "status": "success",
-  "generated_at": "2026-12-15T19:11:33.271479+00:00",
+  "generated_at": "2026-12-17T22:40:27.228431+00:00",
   "input_files": {
     "quantum_news_cleaned.xlsx": "ad9803c4c91ffd7f878d13c8a0197fc6989c40bb6ac56bf520dfe02f35ef5002",
     "technology_taxonomy.csv": "1c14935691f97019bc3179bae243b2066f4f2df4df9e02bb45c3c7487a5b29aa",
@@ -31,7 +31,9 @@
     "funding_summary.csv": "d921e1d060e1a0c0f1e8d41991d3eb34903aa5febffc3e5d856b7bfcdb233449",
     "funding_organizations.csv": "be7f896fe9a64346af9be5380cbbb1c7018989bcec480eb2f1b1c3894bb6e897",
     "evidence_and_sensitivity.csv": "cdc42347333fd1bcf26b3d2ef336dc1fc00cc73d16620685408304f32ac7d1c1",
-    "coverage_report.json": "c76ae9c79c7480218e8196a110422b982784d3ea77cc187917c021c781b5494e"
+    "intelligence_synthesis.csv": "db941d5d6435162dcd92186239bdd735a96d613614e78f6edccac7e3f96401c2",
+    "coverage_report.json": "47273e2c6abcf359b2a7f168ccd6144467e483ce5bbc61f5046e1b3e7b6014f7",
+    "intelligence_synthesis.json": "2f7c77c76d0aedc108343653bd022450995b6874f08ce4109745bf48959c5192"
   },
   "metrics": {
     "news_records": 25,

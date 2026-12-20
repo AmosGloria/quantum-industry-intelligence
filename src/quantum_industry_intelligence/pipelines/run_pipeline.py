@@ -26,6 +26,9 @@ from quantum_industry_intelligence.analytics.coverage_pipeline import (
 from quantum_industry_intelligence.analytics.organization_technology import (
     build_organization_technology_outputs,
 )
+from quantum_industry_intelligence.analytics.synthesis import (
+    build_intelligence_synthesis,
+)
 from quantum_industry_intelligence.config import PROJECT_PATHS
 from quantum_industry_intelligence.validation.pipeline import run_validation
 
@@ -203,6 +206,19 @@ def _build_outputs() -> tuple[
         associations,
     )
 
+    synthesis_signals, synthesis_report = build_intelligence_synthesis(
+        inputs["news_records"],
+        outputs["industry_category_distribution"],
+        outputs["organization_activity"],
+        outputs["technology_distribution"],
+        outputs["geographical_distribution"],
+        outputs["funding_summary"],
+        associations,
+        report,
+    )
+    outputs["intelligence_synthesis"] = synthesis_signals
+    report["intelligence_synthesis"] = synthesis_report
+
     return outputs, report
 
 
@@ -280,6 +296,18 @@ def run_pipeline(
             encoding="utf-8",
         )
         output_hashes["coverage_report.json"] = _sha256(coverage_path)
+        synthesis_path = staging_directory / "intelligence_synthesis.json"
+        synthesis_path.write_text(
+            json.dumps(
+                report["intelligence_synthesis"],
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        output_hashes["intelligence_synthesis.json"] = _sha256(
+            synthesis_path
+        )
 
         manifest = build_run_manifest(
             outputs,

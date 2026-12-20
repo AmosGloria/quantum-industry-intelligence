@@ -1,4 +1,12 @@
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from dashboard.components.layout import (
     get_filters,
@@ -27,6 +35,15 @@ def render() -> None:
 
     if render_empty_state(news):
         return
+
+    if "intelligence_synthesis" in data:
+        st.subheader("Intelligence synthesis")
+        synthesis = data["intelligence_synthesis"]
+        for _, row in synthesis.iterrows():
+            st.markdown(
+                f"**{row['Domain']}:** {row['Signal']} "
+                f"*({row['Confidence']} confidence)*"
+            )
 
     render_kpis(
         {
